@@ -30,19 +30,40 @@ const NEED_Q = 'If AI writes the code, do you still need to know programming?'
 
 const wait = (title: string): Panel => ({ kind: 'wait', title })
 
-/** A photo from public/img. Shows a dashed placeholder until the file is added. */
-function Photo({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
+/** Full-screen image (meme / photo) with no text. Placeholder until the file is added. */
+function ImageSlide({ src, label, pad = 40 }: { src: string; label: string; pad?: number }) {
   const [missing, setMissing] = useState(false)
-  if (missing)
-    return (
-      <div style={{ width: w, height: h, border: '4px dashed var(--line)', borderRadius: 28, display: 'grid', placeItems: 'center', color: 'var(--dim)', fontSize: 28, textAlign: 'center', padding: 30 }}>
-        {alt}
-        <br />
-        <span className="mono" style={{ fontSize: 22 }}>public/{src}</span>
-      </div>
-    )
-  return <img src={src} alt={alt} onError={() => setMissing(true)} style={{ width: w, height: h, objectFit: 'cover', borderRadius: 28, border: '4px solid var(--line)' }} />
+  return (
+    <div className="slide" style={{ padding: pad, alignItems: 'center', justifyContent: 'center' }}>
+      {missing ? (
+        <div style={{ width: '70%', height: '70%', border: '4px dashed var(--line)', borderRadius: 28, display: 'grid', placeItems: 'center', color: 'var(--dim)', fontSize: 34, textAlign: 'center' }}>
+          <div>
+            {label}
+            <div className="mono" style={{ fontSize: 26, marginTop: 12 }}>public/{src}</div>
+          </div>
+        </div>
+      ) : (
+        <motion.img src={src} alt={label} onError={() => setMissing(true)} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 24 }} />
+      )}
+    </div>
+  )
 }
+
+/** A headline screenshot from public/img/news-N.png, or a text card until it is added. */
+function NewsShot({ n, date, headline, source }: { n: number; date: string; headline: string; source: string }) {
+  const [missing, setMissing] = useState(false)
+  if (!missing)
+    return <img src={`img/news-${n}.png`} alt={headline} onError={() => setMissing(true)} style={{ width: '100%', borderRadius: 16, boxShadow: '0 20px 50px rgba(0,0,0,0.5)', display: 'block' }} />
+  return (
+    <div className="card" style={{ background: '#f3efe6', color: '#12151c', borderColor: '#f3efe6' }}>
+      <div style={{ fontSize: 22, color: '#6b7189', marginBottom: 10 }}>
+        {source} · {date}
+      </div>
+      <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.15, fontFamily: 'Georgia, serif' }}>{headline}</div>
+    </div>
+  )
+}
+
 
 function VideoSlide({ app, label }: { app: AppId; label: string }) {
   return (
@@ -155,32 +176,20 @@ export const DECK: SlideDef[] = [
   {
     id: 'hello',
     section: 'Hello',
-    steps: 2,
+    steps: 1,
     panel: wait('You are in! Look at the big screen.'),
     notes:
-      "Hey, what's up everyone! Vibe coding master here. While I talk, take out your phones and scan this code. You only scan it once. Pick a nickname, you'll need it for the quiz at the end. From now on, everything will just appear on your phone.",
+      "Hey, what's up everyone! Vibe coding master here. While I talk, take out your phones and scan the code in the corner. You only scan it once. Pick a nickname, you'll need it for the quiz at the end.",
     render: () => (
-      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 110 }}>
-        <div style={{ flex: 1 }}>
-          <R at={0}>
-            <div className="title" style={{ fontSize: 190 }}>
-              Hey, <span className="hl-amber">what's up!</span>
-            </div>
-          </R>
-          <R at={1}>
-            <div className="title" style={{ fontSize: 96, marginTop: 30 }}>
-              Vibe coding <span className="hl-teal">master</span> here.
-            </div>
-          </R>
-          <div style={{ marginTop: 60 }}>
+      <>
+        <ImageSlide src="img/hello.jpg" label="Meme: hello" />
+        <div style={{ position: 'absolute', right: 50, bottom: 50, textAlign: 'center', background: 'var(--bg)', padding: 14, borderRadius: 24 }}>
+          <QR text={PUBLIC_URL} size={300} />
+          <div style={{ marginTop: 8 }}>
             <JoinCounter />
           </div>
         </div>
-        <div style={{ textAlign: 'center' }}>
-          <QR text={PUBLIC_URL} size={420} />
-          <div style={{ fontSize: 30, color: 'var(--muted)', marginTop: 18 }}>📱 scan me now</div>
-        </div>
-      </div>
+      </>
     ),
   },
   {
@@ -190,63 +199,27 @@ export const DECK: SlideDef[] = [
     panel: wait('You are in! Look at the big screen.'),
     notes: "And yes, that's official. Last week I won this shirt. Vibe coding master. So today you are listening to a certified expert.",
     render: () => (
-      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 90 }}>
-        <div style={{ flex: 1 }}>
-          <div className="kicker">Certified. Literally.</div>
-          <div className="title" style={{ fontSize: 120 }}>
-            Official <span className="hl-amber">vibe coding master</span>.
-          </div>
-          <div className="sub">Since last week.</div>
+      <>
+        <ImageSlide src="img/me-shirt.jpg" label="Me in the shirt" />
+        <div style={{ position: 'absolute', right: 50, bottom: 50, background: 'var(--bg)', padding: 12, borderRadius: 20 }}>
+          <QR text={PUBLIC_URL} size={170} />
         </div>
-        <Photo src="img/me-shirt.jpg" alt="Me in the vibe coding master shirt" w={630} h={840} />
-        <div style={{ position: 'absolute', left: 128, bottom: 70, textAlign: 'center' }}>
-          <QR text={PUBLIC_URL} size={150} />
-        </div>
-      </div>
+      </>
     ),
   },
   {
     id: 'topic',
     section: 'Hello',
-    steps: 2,
-    notes: "So what am I going to talk about today? Of course, about nothing else than vibe coding.",
-    render: () => (
-      <Slide center>
-        <R at={0}>
-          <div className="title" style={{ color: 'var(--muted)' }}>
-            Today's topic:
-          </div>
-        </R>
-        <R at={1}>
-          <div className="title" style={{ fontSize: 180 }}>
-            vibe coding<span className="hl-amber">.</span>
-          </div>
-          <div className="sub" style={{ fontSize: 46 }}>
-            Obviously.
-          </div>
-        </R>
-      </Slide>
-    ),
+    steps: 1,
+    notes: 'So what am I going to talk about today? Of course, about nothing else than vibe coding.',
+    render: () => <ImageSlide src="img/topic.jpg" label="Meme: today's topic is vibe coding" />,
   },
   {
     id: 'last-week',
     section: 'Recap',
-    steps: 2,
+    steps: 1,
     notes: 'Last week we learned the basics. They were presented by Kuba. Thanks, Kuba. So let me remind you very quickly what we heard.',
-    render: () => (
-      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 90 }}>
-        <div style={{ flex: 1 }}>
-          <div className="kicker">Last week</div>
-          <div className="title">The basics.</div>
-          <R at={1}>
-            <div className="sub">Presented by Kuba. Quick recap:</div>
-          </R>
-        </div>
-        <R at={0}>
-          <Photo src="img/last-week.png" alt="Last week's presenter" w={820} h={225} />
-        </R>
-      </div>
-    ),
+    render: () => <ImageSlide src="img/last-week.png" label="Last week's presenter" pad={300} />,
   },
   {
     id: 'recap-karpathy',
@@ -302,44 +275,10 @@ export const DECK: SlideDef[] = [
   {
     id: 'business',
     section: 'Recap',
-    steps: 3,
+    steps: 1,
     notes:
       "And today we go further. We'll learn how to vibe code in a way that doesn't end with a mini project nobody wants to use. Except us. And maybe one friend we force to try it. Instead, we want software that can be used in a business and make money. Whether you are a freelancer, or work in a company. As a slave.",
-    render: () => (
-      <Slide kicker="Today we go further" title="From toy projects to real money." size="md">
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px 1fr', alignItems: 'center', gap: 20 }}>
-          <R at={0}>
-            <div className="card" style={{ borderColor: 'var(--dim)', height: 380 }}>
-              <h3 style={{ color: 'var(--muted)' }}>A mini project</h3>
-              <p>Users:</p>
-              <div style={{ fontSize: 44, marginTop: 20, lineHeight: 1.5 }}>
-                🙋 you
-                <br />
-                <R at={1}>
-                  <span>
-                    😐 one friend <span style={{ color: 'var(--muted)', fontSize: 34 }}>(forced)</span>
-                  </span>
-                </R>
-              </div>
-            </div>
-          </R>
-          <R at={2}>
-            <div style={{ fontSize: 90, textAlign: 'center' }}>→</div>
-          </R>
-          <R at={2}>
-            <div className="card" style={{ borderColor: 'var(--teal)', height: 380 }}>
-              <h3 className="hl-teal">Software for business</h3>
-              <p>that makes money:</p>
-              <div style={{ fontSize: 44, marginTop: 20, lineHeight: 1.5 }}>
-                💼 as a freelancer
-                <br />
-                🏢 in a company <span style={{ color: 'var(--muted)', fontSize: 34 }}>(as a slave)</span>
-              </div>
-            </div>
-          </R>
-        </div>
-      </Slide>
-    ),
+    render: () => <ImageSlide src="img/business.jpg" label="Meme: toy project vs. making money" />,
   },
   {
     id: 'hook',
@@ -1292,37 +1231,13 @@ export const DECK: SlideDef[] = [
   {
     id: 'apes',
     section: 'One more thing',
-    steps: 3,
+    steps: 2,
     panel: { kind: 'end' },
     notes:
       "But as you've seen today, even with AI you still need a programmer. And anyway, a new developer in a team is like a new ape joining the troop. Apes together strong. And they won't fire the whole troop, right?",
     render: () => {
       const step = useStep()
-      const apes = 3 + (step >= 1 ? 1 : 0)
-      return (
-        <Slide kicker="But" title="AI still needs a programmer." size="md">
-          <div style={{ display: 'flex', gap: 30, fontSize: 170, marginTop: 20 }}>
-            {Array.from({ length: apes }).map((_, i) => (
-              <motion.span key={i} initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
-                🦍
-              </motion.span>
-            ))}
-            <R at={1}>
-              <span style={{ fontSize: 40, color: 'var(--amber)', alignSelf: 'center' }}>← new dev</span>
-            </R>
-          </div>
-          <R at={1}>
-            <div className="title hl-teal" style={{ fontSize: 110, marginTop: 30 }}>
-              Apes together strong.
-            </div>
-          </R>
-          <R at={2}>
-            <div className="sub" style={{ fontSize: 52 }}>
-              And you can't fire the whole troop… right?
-            </div>
-          </R>
-        </Slide>
-      )
+      return <ImageSlide key={step} src={['img/apes-1.jpg', 'img/apes-2.gif'][step]} label={`Ape meme ${step + 1}`} />
     },
   },
   {
@@ -1348,16 +1263,12 @@ export const DECK: SlideDef[] = [
             {news.map(([d, h, rot, src], i) => (
               <motion.div
                 key={h}
-                className="card"
                 initial={{ opacity: 0, y: -80, rotate: 0 }}
                 animate={{ opacity: step >= 2 ? 0.25 : 1, y: 0, rotate: rot }}
                 transition={{ delay: step === 0 ? i * 0.35 : 0, type: 'spring', stiffness: 140, damping: 16 }}
-                style={{ position: 'absolute', left: (i % 3) * 560, top: Math.floor(i / 3) * 270 + (i % 2) * 24 - 30, width: 520, background: '#f3efe6', color: '#12151c', borderColor: '#f3efe6' }}
+                style={{ position: 'absolute', left: (i % 3) * 560, top: Math.floor(i / 3) * 270 + (i % 2) * 24 - 30, width: 520 }}
               >
-                <div style={{ fontSize: 22, color: '#6b7189', marginBottom: 10 }}>
-                  {src} · {d}
-                </div>
-                <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.15, fontFamily: 'Georgia, serif' }}>{h}</div>
+                <NewsShot n={i + 1} date={d} headline={h} source={src} />
               </motion.div>
             ))}
           </div>
