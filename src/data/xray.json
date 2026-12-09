@@ -1,0 +1,583 @@
+{
+"A": [
+{
+"path": "css/styles.css",
+"lines": 398,
+"kind": "ui"
+},
+{
+"path": "js/app.js",
+"lines": 393,
+"kind": "ui"
+},
+{
+"path": "index.html",
+"lines": 181,
+"kind": "ui"
+},
+{
+"path": "js/calc.js",
+"lines": 179,
+"kind": "logic"
+},
+{
+"path": "tests/calc.test.js",
+"lines": 113,
+"kind": "test"
+},
+{
+"path": "js/currency.js",
+"lines": 102,
+"kind": "logic"
+},
+{
+"path": "tests/currency.test.js",
+"lines": 67,
+"kind": "test"
+}
+],
+"B": [
+{
+"path": "src/components/animate-ui/primitives/texts/sliding-number.tsx",
+"lines": 353,
+"kind": "lib"
+},
+{
+"path": "src/services/currency/nbpClient.ts",
+"lines": 221,
+"kind": "logic"
+},
+{
+"path": "src/services/payroll/calculateYear.test.ts",
+"lines": 218,
+"kind": "test"
+},
+{
+"path": "src/components/calculator/SalaryForm.tsx",
+"lines": 211,
+"kind": "ui"
+},
+{
+"path": "src/App.tsx",
+"lines": 209,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/kup50.test.ts",
+"lines": 202,
+"kind": "test"
+},
+{
+"path": "src/components/calculator/CurrencyPanel.tsx",
+"lines": 198,
+"kind": "ui"
+},
+{
+"path": "src/components/calculator/AnnualBreakdownTable.tsx",
+"lines": 192,
+"kind": "ui"
+},
+{
+"path": "src/components/ui/select.tsx",
+"lines": 191,
+"kind": "lib"
+},
+{
+"path": "src/services/payroll/calculateYear.ts",
+"lines": 174,
+"kind": "logic"
+},
+{
+"path": "src/services/currency/nbpClient.test.ts",
+"lines": 153,
+"kind": "test"
+},
+{
+"path": "src/components/animate-ui/primitives/radix/switch.tsx",
+"lines": 139,
+"kind": "lib"
+},
+{
+"path": "src/index.css",
+"lines": 130,
+"kind": "ui"
+},
+{
+"path": "src/state/calculatorState.ts",
+"lines": 128,
+"kind": "state"
+},
+{
+"path": "src/components/ui/table.tsx",
+"lines": 115,
+"kind": "lib"
+},
+{
+"path": "src/components/calculator/NetResult.tsx",
+"lines": 115,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/types.ts",
+"lines": 115,
+"kind": "logic"
+},
+{
+"path": "src/state/exchangeRates.ts",
+"lines": 104,
+"kind": "state"
+},
+{
+"path": "src/components/ui/card.tsx",
+"lines": 102,
+"kind": "lib"
+},
+{
+"path": "src/state/exchangeRates.test.ts",
+"lines": 97,
+"kind": "test"
+},
+{
+"path": "src/services/payroll/summary.ts",
+"lines": 94,
+"kind": "logic"
+},
+{
+"path": "src/config/payroll2026.ts",
+"lines": 90,
+"kind": "logic"
+},
+{
+"path": "src/state/useExchangeRates.ts",
+"lines": 79,
+"kind": "state"
+},
+{
+"path": "src/components/ui/alert.tsx",
+"lines": 75,
+"kind": "lib"
+},
+{
+"path": "src/services/format.ts",
+"lines": 75,
+"kind": "logic"
+},
+{
+"path": "src/components/animate-ui/components/radix/switch.tsx",
+"lines": 71,
+"kind": "lib"
+},
+{
+"path": "src/components/ui/button.tsx",
+"lines": 66,
+"kind": "lib"
+},
+{
+"path": "src/state/CalculatorProvider.tsx",
+"lines": 65,
+"kind": "state"
+},
+{
+"path": "src/services/payroll/kup50.ts",
+"lines": 63,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/tooltip.tsx",
+"lines": 56,
+"kind": "lib"
+},
+{
+"path": "src/config/currency.ts",
+"lines": 55,
+"kind": "logic"
+},
+{
+"path": "src/services/payroll/tax.ts",
+"lines": 55,
+"kind": "logic"
+},
+{
+"path": "src/components/calculator/LimitsPanel.tsx",
+"lines": 52,
+"kind": "ui"
+},
+{
+"path": "src/state/calculatorContext.ts",
+"lines": 50,
+"kind": "state"
+},
+{
+"path": "src/components/ui/badge.tsx",
+"lines": 48,
+"kind": "lib"
+},
+{
+"path": "src/components/ui/sonner.tsx",
+"lines": 47,
+"kind": "lib"
+},
+{
+"path": "src/state/calculatorState.test.ts",
+"lines": 47,
+"kind": "test"
+},
+{
+"path": "src/services/payroll/zus.ts",
+"lines": 38,
+"kind": "logic"
+},
+{
+"path": "src/services/currency/display.ts",
+"lines": 37,
+"kind": "logic"
+},
+{
+"path": "src/lib/get-strict-context.tsx",
+"lines": 36,
+"kind": "ui"
+},
+{
+"path": "src/hooks/use-controlled-state.tsx",
+"lines": 33,
+"kind": "state"
+},
+{
+"path": "src/services/money.test.ts",
+"lines": 33,
+"kind": "test"
+},
+{
+"path": "src/components/calculator/RefundNotice.tsx",
+"lines": 32,
+"kind": "ui"
+},
+{
+"path": "src/components/calculator/Kup50SavingNotice.tsx",
+"lines": 29,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/youthRelief.ts",
+"lines": 27,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/separator.tsx",
+"lines": 25,
+"kind": "lib"
+},
+{
+"path": "src/hooks/use-is-in-view.tsx",
+"lines": 25,
+"kind": "state"
+},
+{
+"path": "src/services/money.ts",
+"lines": 24,
+"kind": "logic"
+},
+{
+"path": "src/services/currency/convert.ts",
+"lines": 22,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/label.tsx",
+"lines": 21,
+"kind": "lib"
+},
+{
+"path": "src/components/calculator/labels.ts",
+"lines": 21,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/input.tsx",
+"lines": 18,
+"kind": "lib"
+},
+{
+"path": "src/main.tsx",
+"lines": 16,
+"kind": "ui"
+},
+{
+"path": "src/services/currency/index.ts",
+"lines": 15,
+"kind": "logic"
+},
+{
+"path": "index.html",
+"lines": 13,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/index.ts",
+"lines": 13,
+"kind": "logic"
+},
+{
+"path": "src/services/payroll/health.ts",
+"lines": 11,
+"kind": "logic"
+},
+{
+"path": "src/lib/utils.ts",
+"lines": 1,
+"kind": "logic"
+}
+],
+"C": [
+{
+"path": "src/components/animate-ui/primitives/texts/sliding-number.tsx",
+"lines": 353,
+"kind": "lib"
+},
+{
+"path": "src/services/nbp/client.ts",
+"lines": 212,
+"kind": "logic"
+},
+{
+"path": "src/services/payroll/calculateYear.ts",
+"lines": 208,
+"kind": "logic"
+},
+{
+"path": "src/services/payroll/calculateYear.test.ts",
+"lines": 196,
+"kind": "test"
+},
+{
+"path": "src/components/ui/select.tsx",
+"lines": 187,
+"kind": "lib"
+},
+{
+"path": "src/components/calculator/SalaryForm.tsx",
+"lines": 184,
+"kind": "ui"
+},
+{
+"path": "src/state/calculatorModel.ts",
+"lines": 139,
+"kind": "state"
+},
+{
+"path": "src/components/calculator/CurrencyPanel.tsx",
+"lines": 134,
+"kind": "ui"
+},
+{
+"path": "src/components/animate-ui/primitives/radix/switch.tsx",
+"lines": 134,
+"kind": "lib"
+},
+{
+"path": "src/services/nbp/client.test.ts",
+"lines": 133,
+"kind": "test"
+},
+{
+"path": "src/components/calculator/AnnualTable.tsx",
+"lines": 125,
+"kind": "ui"
+},
+{
+"path": "src/app/CalculatorPage.test.tsx",
+"lines": 120,
+"kind": "test"
+},
+{
+"path": "src/services/payroll/kup50.test.ts",
+"lines": 116,
+"kind": "test"
+},
+{
+"path": "src/components/ui/table.tsx",
+"lines": 115,
+"kind": "lib"
+},
+{
+"path": "src/config/payroll2026.ts",
+"lines": 109,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/card.tsx",
+"lines": 91,
+"kind": "lib"
+},
+{
+"path": "src/components/calculator/SummaryCard.tsx",
+"lines": 90,
+"kind": "ui"
+},
+{
+"path": "src/index.css",
+"lines": 89,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/types.ts",
+"lines": 88,
+"kind": "logic"
+},
+{
+"path": "src/state/calculatorModel.test.ts",
+"lines": 83,
+"kind": "test"
+},
+{
+"path": "src/components/animate-ui/components/radix/switch.tsx",
+"lines": 71,
+"kind": "lib"
+},
+{
+"path": "src/state/useExchangeRates.ts",
+"lines": 69,
+"kind": "state"
+},
+{
+"path": "src/app/CalculatorPage.tsx",
+"lines": 68,
+"kind": "ui"
+},
+{
+"path": "src/services/currency/convert.ts",
+"lines": 61,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/slider.tsx",
+"lines": 60,
+"kind": "lib"
+},
+{
+"path": "src/lib/labels.ts",
+"lines": 56,
+"kind": "logic"
+},
+{
+"path": "src/components/ui/tooltip.tsx",
+"lines": 54,
+"kind": "lib"
+},
+{
+"path": "src/services/payroll/money.ts",
+"lines": 51,
+"kind": "logic"
+},
+{
+"path": "src/state/CalculatorProvider.tsx",
+"lines": 50,
+"kind": "state"
+},
+{
+"path": "src/components/ui/badge.tsx",
+"lines": 47,
+"kind": "lib"
+},
+{
+"path": "src/services/payroll/input.ts",
+"lines": 46,
+"kind": "logic"
+},
+{
+"path": "src/lib/format.ts",
+"lines": 46,
+"kind": "logic"
+},
+{
+"path": "src/state/useExchangeRates.test.ts",
+"lines": 43,
+"kind": "test"
+},
+{
+"path": "src/architecture.test.ts",
+"lines": 41,
+"kind": "test"
+},
+{
+"path": "src/lib/get-strict-context.tsx",
+"lines": 36,
+"kind": "ui"
+},
+{
+"path": "src/components/ui/sonner.tsx",
+"lines": 35,
+"kind": "lib"
+},
+{
+"path": "src/services/currency/convert.test.ts",
+"lines": 34,
+"kind": "test"
+},
+{
+"path": "src/hooks/use-controlled-state.tsx",
+"lines": 33,
+"kind": "state"
+},
+{
+"path": "src/components/calculator/ToggleField.tsx",
+"lines": 28,
+"kind": "ui"
+},
+{
+"path": "src/components/ui/separator.tsx",
+"lines": 27,
+"kind": "lib"
+},
+{
+"path": "src/hooks/use-is-in-view.tsx",
+"lines": 25,
+"kind": "state"
+},
+{
+"path": "src/components/ui/label.tsx",
+"lines": 23,
+"kind": "lib"
+},
+{
+"path": "src/components/ui/input.tsx",
+"lines": 20,
+"kind": "lib"
+},
+{
+"path": "src/components/calculator/AnimatedMoney.tsx",
+"lines": 20,
+"kind": "ui"
+},
+{
+"path": "src/services/payroll/summary.ts",
+"lines": 20,
+"kind": "logic"
+},
+{
+"path": "src/services/currency/types.ts",
+"lines": 19,
+"kind": "logic"
+},
+{
+"path": "src/App.tsx",
+"lines": 15,
+"kind": "ui"
+},
+{
+"path": "index.html",
+"lines": 13,
+"kind": "ui"
+},
+{
+"path": "src/main.tsx",
+"lines": 10,
+"kind": "ui"
+},
+{
+"path": "src/lib/utils.ts",
+"lines": 6,
+"kind": "logic"
+}
+]
+}
