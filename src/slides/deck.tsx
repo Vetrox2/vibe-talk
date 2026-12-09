@@ -198,8 +198,8 @@ export const DECK: SlideDef[] = [
           </div>
           <div className="sub">Since last week.</div>
         </div>
-        <Photo src="img/me-shirt.jpg" alt="Me in the vibe coding master shirt" w={640} h={820} />
-        <div style={{ position: 'absolute', right: 60, bottom: 60, textAlign: 'center' }}>
+        <Photo src="img/me-shirt.jpg" alt="Me in the vibe coding master shirt" w={630} h={840} />
+        <div style={{ position: 'absolute', left: 128, bottom: 70, textAlign: 'center' }}>
           <QR text={PUBLIC_URL} size={150} />
         </div>
       </div>
@@ -232,18 +232,18 @@ export const DECK: SlideDef[] = [
     id: 'last-week',
     section: 'Recap',
     steps: 2,
-    notes: 'Last week we learned the basics. They were presented by my predecessor here. Thank you for that. So let me remind you very quickly what we heard.',
+    notes: 'Last week we learned the basics. They were presented by Kuba. Thanks, Kuba. So let me remind you very quickly what we heard.',
     render: () => (
       <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 90 }}>
         <div style={{ flex: 1 }}>
           <div className="kicker">Last week</div>
           <div className="title">The basics.</div>
           <R at={1}>
-            <div className="sub">Presented by my predecessor. Quick recap:</div>
+            <div className="sub">Presented by Kuba. Quick recap:</div>
           </R>
         </div>
         <R at={0}>
-          <Photo src="img/last-week.png" alt="Last week's presenter" w={760} h={560} />
+          <Photo src="img/last-week.png" alt="Last week's presenter" w={820} h={225} />
         </R>
       </div>
     ),
