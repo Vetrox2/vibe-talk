@@ -32,13 +32,13 @@ export function answerPoints(correct: boolean, ms: number): number {
 export function leaderboard(
   answers: Answer[],
   players: Player[],
-  correctById: Record<string, string>,
+  correctById: Record<string, string[]>,
 ): { device_id: string; nickname: string; points: number }[] {
   const pts = new Map<string, number>()
   for (const a of answers) {
     const right = correctById[a.question_id]
     if (right === undefined) continue
-    pts.set(a.device_id, (pts.get(a.device_id) ?? 0) + answerPoints(a.answer === right, a.ms))
+    pts.set(a.device_id, (pts.get(a.device_id) ?? 0) + answerPoints(right.includes(a.answer), a.ms))
   }
   const names = new Map(players.map((p) => [p.device_id, p.nickname]))
   return [...pts.entries()]

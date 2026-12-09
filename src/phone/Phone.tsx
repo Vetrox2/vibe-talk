@@ -211,12 +211,12 @@ function QuizReveal({ qid }: { qid: string }) {
   if (!q) return <Waiting title="Quiz" />
   const mine = mark(`quiz-${qid}`)
   const ms = Number(mark(`quizms-${qid}`) ?? QUIZ_TIME_MS)
-  const right = mine === q.correct
+  const right = !!mine && q.correct.includes(mine)
   return (
     <>
       <h2>{mine ? (right ? `Correct! +${answerPoints(true, ms)}` : 'Not this time.') : 'No answer.'}</h2>
       {q.options.map((o) => (
-        <div key={o.id} className={`opt${o.id === q.correct ? ' right' : o.id === mine ? ' wrong' : ''}`}>
+        <div key={o.id} className={`opt${q.correct.includes(o.id) ? ' right' : o.id === mine ? ' wrong' : ''}`}>
           <b style={{ marginRight: 10 }}>{o.id.toUpperCase()}</b>
           {o.text}
         </div>

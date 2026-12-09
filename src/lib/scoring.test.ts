@@ -34,7 +34,7 @@ describe('scoring', () => {
         { question_id: 'q2', device_id: 'b', answer: 'c', ms: 0 },
       ],
       [{ device_id: 'a', nickname: 'Ala' }, { device_id: 'b', nickname: 'Bob' }],
-      { q1: 'b', q2: 'c' },
+      { q1: ['b'], q2: ['c', 'd'] },
     )
     expect(board.map((r) => r.nickname)).toEqual(['Bob', 'Ala'])
     expect(board[0].points).toBe(1000)

@@ -1,6 +1,6 @@
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
-import { PUBLIC_URL, REPO_URLS } from '../config'
+import { useState, type ReactNode } from 'react'
+import { PUBLIC_URL } from '../config'
 import type { AppId, Panel } from '../lib/types'
 import { QUIZ } from '../quiz'
 import { CountUp, Code, QR, R, Slide, useLive, useStep } from './ui'
@@ -29,6 +29,20 @@ const HANDS = [
 const NEED_Q = 'If AI writes the code, do you still need to know programming?'
 
 const wait = (title: string): Panel => ({ kind: 'wait', title })
+
+/** A photo from public/img. Shows a dashed placeholder until the file is added. */
+function Photo({ src, alt, w, h }: { src: string; alt: string; w: number; h: number }) {
+  const [missing, setMissing] = useState(false)
+  if (missing)
+    return (
+      <div style={{ width: w, height: h, border: '4px dashed var(--line)', borderRadius: 28, display: 'grid', placeItems: 'center', color: 'var(--dim)', fontSize: 28, textAlign: 'center', padding: 30 }}>
+        {alt}
+        <br />
+        <span className="mono" style={{ fontSize: 22 }}>public/{src}</span>
+      </div>
+    )
+  return <img src={src} alt={alt} onError={() => setMissing(true)} style={{ width: w, height: h, objectFit: 'cover', borderRadius: 28, border: '4px solid var(--line)' }} />
+}
 
 function VideoSlide({ app, label }: { app: AppId; label: string }) {
   return (
@@ -138,76 +152,100 @@ const CLAUDE_MD = `# NettoPL – rules for the agent
 - Never call fetch outside /services/nbp.`
 
 export const DECK: SlideDef[] = [
-  /* ============================== START ============================== */
   {
-    id: 'title',
-    section: 'Start',
-    steps: 1,
+    id: 'hello',
+    section: 'Hello',
+    steps: 2,
     panel: wait('You are in! Look at the big screen.'),
     notes:
-      "Hi everyone. Before we start, take out your phones and scan this code. You only scan it once. From now on, everything you need will just appear on your phone: questions, the apps to test, and a quiz at the end. Type a nickname, you'll need it for the quiz.",
+      "Hey, what's up everyone! Vibe coding master here. While I talk, take out your phones and scan this code. You only scan it once. Pick a nickname, you'll need it for the quiz at the end. From now on, everything will just appear on your phone.",
     render: () => (
-      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 120 }}>
+      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 110 }}>
         <div style={{ flex: 1 }}>
-          <motion.div className="kicker" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            Same AI · different results
-          </motion.div>
-          <motion.h1 className="title" style={{ fontSize: 150 }} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-            Vibe <span className="hl-teal">engineering.</span>
-          </motion.h1>
-          <div className="sub">Advanced vibe coding: skills, subagents and pipelines.</div>
-          <div style={{ marginTop: 70 }}>
+          <R at={0}>
+            <div className="title" style={{ fontSize: 190 }}>
+              Hey, <span className="hl-amber">what's up!</span>
+            </div>
+          </R>
+          <R at={1}>
+            <div className="title" style={{ fontSize: 96, marginTop: 30 }}>
+              Vibe coding <span className="hl-teal">master</span> here.
+            </div>
+          </R>
+          <div style={{ marginTop: 60 }}>
             <JoinCounter />
           </div>
         </div>
         <div style={{ textAlign: 'center' }}>
-          <QR text={PUBLIC_URL} size={460} />
-          <div className="mono" style={{ fontSize: 28, color: 'var(--muted)', marginTop: 20 }}>
-            {PUBLIC_URL.replace('https://', '')}
-          </div>
+          <QR text={PUBLIC_URL} size={420} />
+          <div style={{ fontSize: 30, color: 'var(--muted)', marginTop: 18 }}>📱 scan me now</div>
         </div>
       </div>
     ),
   },
   {
-    id: 'hands',
-    section: 'Start',
-    steps: 2,
-    panel: { kind: 'poll', id: 'hands', question: 'Do you still write all your code by hand?', options: HANDS },
-    notes:
-      'One quick question first. Do you still write all of your code by hand, without any AI? Answer on your phone. ... Let\'s look. In a big developer survey from 2026, 83% of people said they use AI tools. So if most of you answered "no", you are in good company.',
+    id: 'shirt',
+    section: 'Hello',
+    steps: 1,
+    panel: wait('You are in! Look at the big screen.'),
+    notes: "And yes, that's official. Last week I won this shirt. Vibe coding master. So today you are listening to a certified expert.",
     render: () => (
-      <Slide kicker="Quick question" title="Do you still write all your code by hand?" size="md">
+      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 90 }}>
+        <div style={{ flex: 1 }}>
+          <div className="kicker">Certified. Literally.</div>
+          <div className="title" style={{ fontSize: 120 }}>
+            Official <span className="hl-amber">vibe coding master</span>.
+          </div>
+          <div className="sub">Since last week.</div>
+        </div>
+        <Photo src="img/me-shirt.jpg" alt="Me in the vibe coding master shirt" w={640} h={820} />
+        <div style={{ position: 'absolute', right: 60, bottom: 60, textAlign: 'center' }}>
+          <QR text={PUBLIC_URL} size={150} />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'topic',
+    section: 'Hello',
+    steps: 2,
+    notes: "So what am I going to talk about today? Of course, about nothing else than vibe coding.",
+    render: () => (
+      <Slide center>
+        <R at={0}>
+          <div className="title" style={{ color: 'var(--muted)' }}>
+            Today's topic:
+          </div>
+        </R>
         <R at={1}>
-          <PollResult pollId="hands" options={HANDS} />
+          <div className="title" style={{ fontSize: 180 }}>
+            vibe coding<span className="hl-amber">.</span>
+          </div>
+          <div className="sub" style={{ fontSize: 46 }}>
+            Obviously.
+          </div>
         </R>
       </Slide>
     ),
   },
   {
-    id: 'confession',
-    section: 'Start',
+    id: 'last-week',
+    section: 'Recap',
     steps: 2,
-    notes:
-      "Let me start with a confession. I have not written code by hand for about ten months. Everything I build, I build by talking to an AI. That makes me the right person to ask an uncomfortable question: if the AI writes the code, what exactly is our job?",
+    notes: 'Last week we learned the basics. They were presented by my predecessor here. Thank you for that. So let me remind you very quickly what we heard.',
     render: () => (
-      <Slide kicker="A confession" center>
+      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 90 }}>
+        <div style={{ flex: 1 }}>
+          <div className="kicker">Last week</div>
+          <div className="title">The basics.</div>
+          <R at={1}>
+            <div className="sub">Presented by my predecessor. Quick recap:</div>
+          </R>
+        </div>
         <R at={0}>
-          <div className="title" style={{ fontSize: 108 }}>
-            I haven't written code by hand
-          </div>
+          <Photo src="img/last-week.png" alt="Last week's presenter" w={760} h={560} />
         </R>
-        <R at={0}>
-          <div className="title hl-amber" style={{ fontSize: 108 }}>
-            for 10 months.
-          </div>
-        </R>
-        <R at={1}>
-          <div className="sub" style={{ fontSize: 52 }}>
-            So what exactly is my job?
-          </div>
-        </R>
-      </Slide>
+      </div>
     ),
   },
   {
@@ -262,6 +300,48 @@ export const DECK: SlideDef[] = [
     },
   },
   {
+    id: 'business',
+    section: 'Recap',
+    steps: 3,
+    notes:
+      "And today we go further. We'll learn how to vibe code in a way that doesn't end with a mini project nobody wants to use. Except us. And maybe one friend we force to try it. Instead, we want software that can be used in a business and make money. Whether you are a freelancer, or work in a company. As a slave.",
+    render: () => (
+      <Slide kicker="Today we go further" title="From toy projects to real money." size="md">
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px 1fr', alignItems: 'center', gap: 20 }}>
+          <R at={0}>
+            <div className="card" style={{ borderColor: 'var(--dim)', height: 380 }}>
+              <h3 style={{ color: 'var(--muted)' }}>A mini project</h3>
+              <p>Users:</p>
+              <div style={{ fontSize: 44, marginTop: 20, lineHeight: 1.5 }}>
+                🙋 you
+                <br />
+                <R at={1}>
+                  <span>
+                    😐 one friend <span style={{ color: 'var(--muted)', fontSize: 34 }}>(forced)</span>
+                  </span>
+                </R>
+              </div>
+            </div>
+          </R>
+          <R at={2}>
+            <div style={{ fontSize: 90, textAlign: 'center' }}>→</div>
+          </R>
+          <R at={2}>
+            <div className="card" style={{ borderColor: 'var(--teal)', height: 380 }}>
+              <h3 className="hl-teal">Software for business</h3>
+              <p>that makes money:</p>
+              <div style={{ fontSize: 44, marginTop: 20, lineHeight: 1.5 }}>
+                💼 as a freelancer
+                <br />
+                🏢 in a company <span style={{ color: 'var(--muted)', fontSize: 34 }}>(as a slave)</span>
+              </div>
+            </div>
+          </R>
+        </div>
+      </Slide>
+    ),
+  },
+  {
     id: 'hook',
     section: 'Recap',
     steps: 2,
@@ -282,8 +362,47 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
-
-  /* ============================== TRUST ============================== */
+  {
+    id: 'hands',
+    section: 'Start',
+    steps: 2,
+    panel: { kind: 'poll', id: 'hands', question: 'Do you still write all your code by hand?', options: HANDS },
+    notes:
+      'One quick question first. Do you still write all of your code by hand, without any AI? Answer on your phone. ... Let\'s look. In a big developer survey from 2026, 83% of people said they use AI tools. So if most of you answered "no", you are in good company.',
+    render: () => (
+      <Slide kicker="Quick question" title="Do you still write all your code by hand?" size="md">
+        <R at={1}>
+          <PollResult pollId="hands" options={HANDS} />
+        </R>
+      </Slide>
+    ),
+  },
+  {
+    id: 'confession',
+    section: 'Start',
+    steps: 2,
+    notes:
+      "Let me start with a confession. I have not written code by hand for about ten months. Everything I build, I build by talking to an AI. That makes me the right person to ask an uncomfortable question: if the AI writes the code, what exactly is our job?",
+    render: () => (
+      <Slide kicker="A confession" center>
+        <R at={0}>
+          <div className="title" style={{ fontSize: 108 }}>
+            I haven't written code by hand
+          </div>
+        </R>
+        <R at={0}>
+          <div className="title hl-amber" style={{ fontSize: 108 }}>
+            for 10 months.
+          </div>
+        </R>
+        <R at={1}>
+          <div className="sub" style={{ fontSize: 52 }}>
+            So what exactly is my job?
+          </div>
+        </R>
+      </Slide>
+    ),
+  },
   {
     id: 'need-1',
     section: 'Trust',
@@ -350,8 +469,6 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
-
-  /* ============================== EXPERIMENT A/B ============================== */
   {
     id: 'nettopl',
     section: 'Experiment',
@@ -524,8 +641,6 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
-
-  /* ============================== REVIEW SHIFT ============================== */
   {
     id: 'callback',
     section: 'Who reads the code?',
@@ -648,8 +763,6 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
-
-  /* ============================== TOOLS ============================== */
   {
     id: 'claude-md',
     section: 'Tools',
@@ -814,8 +927,6 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
-
-  /* ============================== VERSION C ============================== */
   {
     id: 'what-c',
     section: 'Version C',
@@ -938,8 +1049,6 @@ export const DECK: SlideDef[] = [
       )
     },
   },
-
-  /* ============================== TEST THE RESULT ============================== */
   {
     id: 'test-result',
     section: 'Test the result',
@@ -1034,8 +1143,6 @@ export const DECK: SlideDef[] = [
       )
     },
   },
-
-  /* ============================== RISKS ============================== */
   {
     id: 'risk-replit',
     section: 'Risks',
@@ -1100,8 +1207,6 @@ export const DECK: SlideDef[] = [
       )
     },
   },
-
-  /* ============================== FINALE ============================== */
   {
     id: 'need-2',
     section: 'Finale',
@@ -1161,35 +1266,120 @@ export const DECK: SlideDef[] = [
     ),
   },
   {
-    id: 'thanks',
-    section: 'Finale',
-    steps: 1,
+    id: 'scared',
+    section: 'One more thing',
+    steps: 2,
     panel: { kind: 'end' },
-    notes: 'That\'s it from me. Thank you for listening and for testing the apps. If you want the prompts and the code of all three versions, scan this code. Do you have any questions?',
+    notes: 'One more thing before you go. They keep scaring us. AI will replace us. They will fire all of us.',
     render: () => (
-      <div className="slide" style={{ flexDirection: 'row', alignItems: 'center', gap: 120 }}>
-        <div style={{ flex: 1 }}>
-          <div className="title" style={{ fontSize: 150 }}>
-            Thank you.
+      <Slide kicker="One more thing" center>
+        <R at={0}>
+          <div className="title" style={{ color: 'var(--muted)' }}>
+            They keep telling us:
           </div>
-          <div className="sub">Questions?</div>
-          <div className="mono" style={{ fontSize: 30, color: 'var(--muted)', marginTop: 50, lineHeight: 1.7 }}>
-            {Object.values(REPO_URLS).map((u) => (
-              <div key={u}>{u.replace('https://', '')}</div>
+        </R>
+        <R at={1}>
+          <div className="title" style={{ fontSize: 130 }}>
+            "AI will replace you.
+          </div>
+          <div className="title hl-coral" style={{ fontSize: 130 }}>
+            You'll all be fired."
+          </div>
+        </R>
+      </Slide>
+    ),
+  },
+  {
+    id: 'apes',
+    section: 'One more thing',
+    steps: 3,
+    panel: { kind: 'end' },
+    notes:
+      "But as you've seen today, even with AI you still need a programmer. And anyway, a new developer in a team is like a new ape joining the troop. Apes together strong. And they won't fire the whole troop, right?",
+    render: () => {
+      const step = useStep()
+      const apes = 3 + (step >= 1 ? 1 : 0)
+      return (
+        <Slide kicker="But" title="AI still needs a programmer." size="md">
+          <div style={{ display: 'flex', gap: 30, fontSize: 170, marginTop: 20 }}>
+            {Array.from({ length: apes }).map((_, i) => (
+              <motion.span key={i} initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
+                🦍
+              </motion.span>
+            ))}
+            <R at={1}>
+              <span style={{ fontSize: 40, color: 'var(--amber)', alignSelf: 'center' }}>← new dev</span>
+            </R>
+          </div>
+          <R at={1}>
+            <div className="title hl-teal" style={{ fontSize: 110, marginTop: 30 }}>
+              Apes together strong.
+            </div>
+          </R>
+          <R at={2}>
+            <div className="sub" style={{ fontSize: 52 }}>
+              And you can't fire the whole troop… right?
+            </div>
+          </R>
+        </Slide>
+      )
+    },
+  },
+  {
+    id: 'nevermind',
+    section: 'One more thing',
+    steps: 3,
+    panel: { kind: 'end' },
+    notes:
+      "Well. Here are some news from the last months. Amazon, Meta, Intuit, Oracle, Barclays. Thousands of people at once. And in November alone, US companies blamed AI for about 21 thousand job cuts. So… well, never mind. Thank you!",
+    render: () => {
+      const step = useStep()
+      const news = [
+        ['Jan 2026', 'Amazon cuts 16,000 corporate jobs', -4, 'CBS News'],
+        ['May 2026', 'Meta lays off 8,000, shifts money to AI', 3, 'CBS News'],
+        ['2026', 'Intuit cuts 17% of staff to focus on AI', -2, 'CBS News'],
+        ['FY 2026', 'Oracle sheds ~21,000 jobs in restructuring', 4, 'Reuters via Gulf News'],
+        ['Oct 2026', 'Barclays to cut ~5,000 jobs as it uses more AI', -3, 'Gulf News'],
+        ['Dec 2026', 'US firms blame AI for ~21,000 cuts in November', 2, 'Challenger, Gray & Christmas'],
+      ] as const
+      return (
+        <div className="slide">
+          <div style={{ position: 'relative', height: 600 }}>
+            {news.map(([d, h, rot, src], i) => (
+              <motion.div
+                key={h}
+                className="card"
+                initial={{ opacity: 0, y: -80, rotate: 0 }}
+                animate={{ opacity: step >= 2 ? 0.25 : 1, y: 0, rotate: rot }}
+                transition={{ delay: step === 0 ? i * 0.35 : 0, type: 'spring', stiffness: 140, damping: 16 }}
+                style={{ position: 'absolute', left: (i % 3) * 560, top: Math.floor(i / 3) * 270 + (i % 2) * 24 - 30, width: 520, background: '#f3efe6', color: '#12151c', borderColor: '#f3efe6' }}
+              >
+                <div style={{ fontSize: 22, color: '#6b7189', marginBottom: 10 }}>
+                  {src} · {d}
+                </div>
+                <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.15, fontFamily: 'Georgia, serif' }}>{h}</div>
+              </motion.div>
             ))}
           </div>
+          <R at={1}>
+            <div className="title" style={{ fontSize: 130, textAlign: 'center' }}>
+              Well… <span className="hl-amber">never mind.</span>
+            </div>
+          </R>
+          <R at={2}>
+            <div style={{ textAlign: 'center', fontSize: 64, fontWeight: 700, marginTop: 10 }}>
+              Thank you! <span className="hl-teal">Questions?</span>
+            </div>
+          </R>
         </div>
-        <div style={{ textAlign: 'center' }}>
-          <QR text="https://github.com/Vetrox2?tab=repositories&q=NettoPL" size={420} />
-          <div style={{ fontSize: 28, color: 'var(--muted)', marginTop: 18 }}>prompts + code of A, B and C</div>
-        </div>
-      </div>
-    ),
+      )
+    },
   },
   {
     id: 'sources',
     section: 'Finale',
     steps: 1,
+    panel: { kind: 'end' },
     notes:
       "This slide stays here during the questions. All the numbers come from these sources. Two caveats: the Lovable number comes from one researcher's scan and the company disputes it, and the cost figures are API price equivalents from my own session logs.",
     render: () => (
@@ -1218,6 +1408,7 @@ export const DECK: SlideDef[] = [
       </Slide>
     ),
   },
+
 ]
 
 export function panelFor(slide: SlideDef, step: number): Panel {

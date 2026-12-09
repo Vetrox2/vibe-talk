@@ -355,7 +355,7 @@ export function QuizStage() {
       <div style={{ fontSize: 72, fontWeight: 800, margin: '30px 0 50px', letterSpacing: '-0.02em' }}>{q.text}</div>
       <div className="grid2" style={{ gap: 28 }}>
         {q.options.map((o, i) => {
-          const right = o.id === q.correct
+          const right = q.correct.includes(o.id)
           return (
             <motion.div key={o.id} className="card" initial={false} animate={{ opacity: reveal && !right ? 0.3 : 1, scale: reveal && right ? 1.03 : 1 }} style={{ borderColor: reveal && right ? 'var(--green)' : colors[i], fontSize: 44, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span>
