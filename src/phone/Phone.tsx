@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { APP_URLS, REPO_URLS } from '../config'
-import { useSessionState, useTable } from '../lib/live'
+import { usePresence, useSessionState, useTable } from '../lib/live'
 import { RATE_CRITERIA, QUIZ_TIME_MS, answerPoints } from '../lib/scoring'
 import { deviceId, savedAvatar, saveAvatar, savedNickname, saveNickname, sb } from '../lib/sb'
 import type { AppId, Panel } from '../lib/types'
@@ -18,6 +18,7 @@ const mark = (key: string, value?: string) => {
 export function Phone() {
   const [nick, setNick] = useState<string | null>(savedNickname)
   const { state, online } = useSessionState()
+  usePresence('phone', deviceId(), { nick: nick ?? '' }, !!nick)
 
   // Make sure this device is registered (for the join counter and the quiz ranking).
   useEffect(() => {

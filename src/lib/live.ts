@@ -76,3 +76,23 @@ export function useSessionState(): { state: SessionState | null; online: boolean
   }, [])
   return { state, online }
 }
+
+/** Phones announce themselves on a shared presence channel; the presenter counts them. */
+export function usePresence(role: 'phone' | 'presenter', key: string, meta: Record<string, string> = {}, enabled = true): number {
+  const [online, setOnline] = useState(0)
+  const metaKey = JSON.stringify(meta)
+  useEffect(() => {
+    if (!enabled) return
+    const ch = sb.channel('room', { config: { presence: { key } } })
+    ch.on('presence', { event: 'sync' }, () => {
+      const state = ch.presenceState() as Record<string, { role?: string }[]>
+      setOnline(Object.values(state).filter((metas) => metas.some((m) => m.role === 'phone')).length)
+    }).subscribe((status) => {
+      if (status === 'SUBSCRIBED') ch.track({ role, ...JSON.parse(metaKey) })
+    })
+    return () => {
+      sb.removeChannel(ch)
+    }
+  }, [role, key, metaKey, enabled])
+  return online
+}

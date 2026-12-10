@@ -157,3 +157,12 @@ button { font: inherit; color: inherit; }
 img.pulse { width: 88px; height: 88px; border-radius: 50%; margin-bottom: 14px; animation: bob 1.8s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .abc-bar, img.pulse { animation: none; } }
+
+/* Presenter HUD: who is online, who answered */
+.hud { position: absolute; right: 48px; bottom: 26px; display: flex; align-items: center; gap: 14px; font-size: 26px; color: var(--muted); background: rgba(28, 32, 48, 0.9); border: 1px solid var(--line); border-radius: 999px; padding: 12px 24px; }
+.hud b { color: var(--text); }
+.hud-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+.hud.off .hud-dot { background: var(--red); }
+.hud-ans { padding-left: 14px; border-left: 1px solid var(--line); color: var(--amber); }
+.hud-ans b { color: var(--amber); font-size: 32px; }
+.hud-ans.done, .hud-ans.done b { color: var(--green); }

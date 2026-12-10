@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { createElement, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useTable } from '../lib/live'
+import { usePresence, useTable } from '../lib/live'
 import { savedPin, savePin, sb } from '../lib/sb'
 import { DECK, panelFor } from '../slides/deck'
 import { LiveCtx, StepCtx } from '../slides/ui'
@@ -32,10 +32,17 @@ export function Presenter() {
   const votes = useTable('votes', connected)
   const answers = useTable('quiz_answers', connected)
   const players = useTable('players', connected)
+  const onlineCount = usePresence('presenter', 'presenter', {}, connected)
   const live = useMemo(
     () => ({ votes: votes.rows, answers: answers.rows, players: players.rows, online: votes.online && !syncError, connected }),
     [votes.rows, answers.rows, players.rows, votes.online, syncError, connected],
   )
+
+  const curPanel = panelFor(DECK[pos.idx], pos.step)
+  let answered: number | null = null
+  if (curPanel.kind === 'poll') answered = new Set(votes.rows.filter((v) => v.poll_id === curPanel.id).map((v) => v.device_id)).size
+  if (curPanel.kind === 'rate') answered = new Set(votes.rows.filter((v) => v.poll_id.startsWith(`rate-${curPanel.app}-`)).map((v) => v.device_id)).size
+  if (curPanel.kind === 'quiz' || curPanel.kind === 'quizReveal') answered = new Set(answers.rows.filter((a) => a.question_id === curPanel.qid).map((a) => a.device_id)).size
 
   // Restore a saved PIN silently.
   useEffect(() => {
@@ -119,14 +126,14 @@ export function Presenter() {
     ch.onmessage = (e) => {
       if (e.data?.cmd === 'next') go(1)
       if (e.data?.cmd === 'prev') go(-1)
-      if (e.data?.cmd === 'hello') ch.postMessage({ pos })
+      if (e.data?.cmd === 'hello') ch.postMessage({ pos, online: onlineCount, answered })
       if (e.data?.cmd === 'jump') jump(e.data.idx)
     }
     return () => ch.close()
-  }, [go, jump, pos])
+  }, [go, jump, pos, onlineCount, answered])
   useEffect(() => {
-    channel.current?.postMessage({ pos })
-  }, [pos])
+    channel.current?.postMessage({ pos, online: onlineCount, answered })
+  }, [pos, onlineCount, answered])
 
   // Keyboard and clicker.
   useEffect(() => {
@@ -196,8 +203,15 @@ export function Presenter() {
           <div className="section-tag">{slide.section}</div>
           <div className="progress" style={{ width: `${progress}%` }} />
           {connected && (
-            <div className={`live-dot${live.online ? '' : ' off'}`}>
-              <i /> {live.online ? 'live' : 'reconnecting…'}
+            <div className={`hud${live.online ? '' : ' off'}`}>
+              <span className="hud-dot" />
+              <b>{onlineCount}</b> online
+              {answered !== null && (
+                <span className={`hud-ans${onlineCount > 0 && answered >= onlineCount ? ' done' : ''}`}>
+                  <b>{answered}</b> / {Math.max(onlineCount, answered)} answered
+                </span>
+              )}
+              {!live.online && <span style={{ color: 'var(--red)' }}>reconnecting…</span>}
             </div>
           )}
           {blank && <div style={{ position: 'absolute', inset: 0, background: '#000' }} />}
