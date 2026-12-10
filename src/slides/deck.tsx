@@ -1345,6 +1345,6 @@ export const DECK: SlideDef[] = [
 
 export function panelFor(slide: SlideDef, step: number): Panel {
   const p = slide.panel
-  if (!p) return { kind: 'wait', title: slide.section }
+  if (!p) return { kind: 'wait', title: 'Look at the big screen' }
   return typeof p === 'function' ? p(step) : p
 }
