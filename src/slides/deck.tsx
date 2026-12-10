@@ -56,7 +56,7 @@ function ImageSlide({ src, label, pad = 40 }: { src: string; label: string; pad?
           </div>
         </div>
       ) : (
-        <motion.img src={asset(src)} alt={label} onError={() => setMissing(true)} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 24 }} />
+        <motion.img src={asset(src)} alt={label} onError={() => setMissing(true)} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
       )}
     </div>
   )
@@ -292,7 +292,7 @@ export const DECK: SlideDef[] = [
     section: 'Recap',
     steps: 2,
     notes:
-      'Last week you heard about vibe coding. Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. Vibe coding like a pro.',
+      'Last week you heard about vibe coding. Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. Agentic engineering.',
     render: () => (
       <Slide center>
         <R at={0}>
@@ -302,7 +302,7 @@ export const DECK: SlideDef[] = [
         </R>
         <R at={1}>
           <div className="title" style={{ fontSize: 124, marginTop: 30 }}>
-            Today: <span className="hl-teal">vibe coding like a pro.</span>
+            Today: <span className="hl-teal">agentic engineering.</span>
           </div>
         </R>
       </Slide>
