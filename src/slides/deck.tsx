@@ -228,8 +228,7 @@ export const DECK: SlideDef[] = [
     id: 'recap-karpathy',
     section: 'Recap',
     steps: 3,
-    notes:
-      'A quick recap of last week. In January 2023 Andrej Karpathy wrote that English is the hottest new programming language. In February 2025 he gave the thing a name: vibe coding. You give in to the vibes and accept what the AI writes. In November 2025 Collins Dictionary made it the word of the year.',
+    notes: "A quick recap of last week. In January 2023 Andrej Karpathy wrote that English is the hottest new programming language. [▶] In February 2025 he gave the thing a name: vibe coding. You give in to the vibes and accept what the AI writes. [▶] In November 2025 Collins Dictionary made it the word of the year.",
     render: () => (
       <Slide kicker="Last week, in 20 seconds" title="Vibe coding.">
         <div className="grid3">
@@ -239,7 +238,7 @@ export const DECK: SlideDef[] = [
             ['Nov 2025', 'Collins: word of the year.', 'var(--coral)'],
           ].map(([d, t, c], i) => (
             <R at={i} key={d} focus>
-              <div className="card" style={{ borderColor: c as string, height: 300 }}>
+              <div className="card" style={{ borderColor: c as string, minHeight: 300 }}>
                 <div className="mono" style={{ fontSize: 36, color: c as string, marginBottom: 20 }}>
                   {d}
                 </div>
@@ -255,8 +254,7 @@ export const DECK: SlideDef[] = [
     id: 'recap-ladder',
     section: 'Recap',
     steps: 4,
-    notes:
-      'And how we got here. First autocomplete, which finished your line. Then chat, where you copied answers into your code. Now agents, which edit files, run commands and tests until it works. In April 2026 Google said 75% of its new code is AI-generated. And look at the end of that sentence: approved by engineers. Keep that in mind.',
+    notes: "And how we got here. First autocomplete, which finished your line. [▶] Then chat, where you copied answers into your code. [▶] Now agents, which edit files, run commands and tests until it works. [▶] In April 2026 Google said 75% of its new code is AI-generated. And look at the end of that sentence: approved by engineers. Keep that in mind.",
     render: () => {
       return (
         <Slide kicker="Last week" title="From autocomplete to agents." size="md">
@@ -291,8 +289,7 @@ export const DECK: SlideDef[] = [
     id: 'hook',
     section: 'Recap',
     steps: 2,
-    notes:
-      'Last week you heard about vibe coding. Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. Agentic engineering.',
+    notes: "Last week you heard about vibe coding. [▶] Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. Agentic engineering.",
     render: () => (
       <Slide center>
         <R at={0}>
@@ -313,8 +310,7 @@ export const DECK: SlideDef[] = [
     section: 'Start',
     steps: 2,
     panel: { kind: 'poll', id: 'hands', question: 'Do you still write all your code by hand?', options: HANDS },
-    notes:
-      'One quick question first. Do you still write all of your code by hand, without any AI? Answer on your phone. ... Let\'s look. In a big developer survey from 2026, 83% of people said they use AI tools. So if most of you answered "no", you are in good company.',
+    notes: "One quick question first. Do you still write all of your code by hand, without any AI? Answer on your phone. [▶] Let's look. In a big developer survey from 2026, 83% of people said they use AI tools. So if most of you answered \"no\", you are in good company.",
     render: () => (
       <Slide kicker="Quick question" title="Do you still write all your code by hand?" size="md">
         <R at={1}>
@@ -327,8 +323,7 @@ export const DECK: SlideDef[] = [
     id: 'confession',
     section: 'Start',
     steps: 2,
-    notes:
-      "Let me start with a confession. I have not written code by hand for about ten months. Everything I build, I build by talking to an AI. That makes me the right person to ask an uncomfortable question: if the AI writes the code, what exactly is our job?",
+    notes: "Let me start with a confession. I have not written code by hand for about ten months. Everything I build, I build by talking to an AI. [▶] That makes me the right person to ask an uncomfortable question: if the AI writes the code, what exactly is our job?",
     render: () => (
       <Slide kicker="A confession" center>
         <R at={0}>
@@ -354,7 +349,7 @@ export const DECK: SlideDef[] = [
     section: 'Trust',
     steps: 2,
     panel: { kind: 'poll', id: 'need-1', question: NEED_Q, options: YES_NO },
-    notes: "Time to take a side. If the AI writes the code, do you still need to know programming? Vote on your phone. Remember your answer, we'll come back to it at the end.",
+    notes: "Time to take a side. If the AI writes the code, do you still need to know programming? Vote on your phone. [▶] Here are your answers. Remember them, we'll come back to this at the end.",
     render: () => (
       <Slide kicker="Take a side" title={NEED_Q} size="md">
         <R at={1}>
@@ -378,7 +373,7 @@ export const DECK: SlideDef[] = [
     id: 'stat-trust',
     section: 'Trust',
     steps: 2,
-    notes: 'The problem is trust. 48% trust the output, but only when it is easy to check. And when it comes to important decisions, only 6.6% trust it.',
+    notes: "The problem is trust. 48% trust the output, but only when it is easy to check. [▶] And when it comes to important decisions, only 6.6% trust it.",
     render: () => (
       <Slide kicker="Trust" source="Stack Overflow Developer Survey 2026">
         <div className="grid2" style={{ gap: 120 }}>
@@ -392,7 +387,7 @@ export const DECK: SlideDef[] = [
     id: 'stat-verify',
     section: 'Trust',
     steps: 2,
-    notes: "And here is the strange part. In another survey, 96% of developers said they don't fully trust AI code. But only 48% always check it before they commit. Nobody trusts it, and half of us ship it anyway.",
+    notes: "And here is the strange part. In another survey, 96% of developers said they don't fully trust AI code. [▶] But only 48% always check it before they commit. Nobody trusts it, and half of us ship it anyway.",
     render: () => (
       <Slide kicker="The verification gap" source="Sonar, State of Code Developer Survey, January 2026 (1,100+ developers)">
         <div className="grid2" style={{ gap: 120 }}>
@@ -419,18 +414,17 @@ export const DECK: SlideDef[] = [
     id: 'nettopl',
     section: 'Experiment',
     steps: 4,
-    notes:
-      "Here is the experiment. I built the same app three times with the same AI, just in different ways. The app is a gross-to-net salary calculator for Poland, called NettoPL. Each version got three prompts, one after another. First the base calculator. Then the 50% author's costs, KUP50. And then currency conversion with the public NBP API.",
+    notes: "Here is the experiment. I built the same app three times with the same AI, just in different ways. The app is a gross-to-net salary calculator for Poland, called NettoPL. Each version got three prompts, one after another. [▶] First the base calculator. [▶] Then the 50% author's costs, KUP50. [▶] And then currency conversion with the public NBP API.",
     render: () => (
       <Slide kicker="The experiment" title={<>Same app. Same AI. <span className="hl-teal">3 ways.</span></>} size="md">
         <div className="grid3">
           {[
-            ['1', 'Gross → net calculator', 'with the young-person relief and higher work costs'],
+            ['1', 'Gross → net', 'young-person relief, higher work costs'],
             ['2', 'KUP50', "50% author's costs"],
             ['3', 'Currency', 'live rates from the NBP API'],
           ].map(([n, t, s], i) => (
             <R at={i + 1} key={n} focus>
-              <div className="card" style={{ height: 280 }}>
+              <div className="card" style={{ minHeight: 280 }}>
                 <div className="mono hl-teal" style={{ fontSize: 34 }}>
                   prompt {n}
                 </div>
@@ -447,8 +441,7 @@ export const DECK: SlideDef[] = [
     id: 'prompt-a',
     section: 'Experiment',
     steps: 2,
-    notes:
-      "This is version A, the vibe prompt. Just read it. It says what the app should do, and gives it a name. There is no stack and no rules. The only technical line is at the bottom: frontend only. Then two short follow-up prompts in the same style.",
+    notes: "This is version A, the vibe prompt. Just read it. It says what the app should do, and gives it a name. There is no stack and no rules. [▶] The only technical line is at the bottom: frontend only. Then two short follow-up prompts in the same style.",
     render: () => {
       const step = useStep()
       return (
@@ -498,8 +491,7 @@ export const DECK: SlideDef[] = [
     id: 'prompt-b',
     section: 'Experiment',
     steps: 4,
-    notes:
-      'Now version B. Also one prompt per step, but written the way an engineer would write it. First the stack: React, shadcn/ui and Animate UI. Then the architecture: dumb components, UI separated from services, pure calculation functions, and rates in one config module. Then the rules to check the result: acceptance criteria. And at the end, the tax rules from my own report as reference data.',
+    notes: "Now version B. Also one prompt per step, but written the way an engineer would write it. First the stack: React, shadcn/ui and Animate UI. [▶] Then the architecture: dumb components, UI separated from services, pure calculation functions, and rates in one config module. [▶] Then the rules to check the result: acceptance criteria. [▶] And at the end, the tax rules from my own report as reference data.",
     render: () => (
       <Slide kicker="Version B" title="The engineer's prompt." size="md">
         <div>
@@ -559,8 +551,7 @@ export const DECK: SlideDef[] = [
     id: 'trap',
     section: 'Experiment',
     steps: 2,
-    notes:
-      "Here is what I saw. Both apps worked, and neither had visible bugs. A may even look a bit nicer. That's the trap. If I only judged by what you see, I would say a detailed prompt is a waste of time. But a survey only measures the surface. So where is the difference?",
+    notes: "Here is what I saw. Both apps worked, and neither had visible bugs. A may even look a bit nicer. That's the trap. If I only judged by what you see, I would say a detailed prompt is a waste of time. But a survey only measures the surface. [▶] So where is the difference?",
     render: () => (
       <Slide center>
         <R at={0}>
@@ -581,8 +572,7 @@ export const DECK: SlideDef[] = [
     id: 'xray-ab',
     section: 'Experiment',
     steps: 3,
-    notes:
-      "The difference is in the code. Every block here is one file, and the width is the number of lines. Version A is plain JavaScript: five files, no types, and the whole user interface, state and formatting sit in one file of almost 400 lines. To be fair, A even kept the tax rates in one place. Version B is split into layers: interface, logic, state and tests, and each file has one job. Nobody sees this on day one. It shows up with every next change. In A, every new feature lands in that one big file.",
+    notes: "The difference is in the code. Every block here is one file, and the width is the number of lines. Version A is plain JavaScript: five files, no types, and the whole user interface, state and formatting sit in one file of almost 400 lines. To be fair, A even kept the tax rates in one place. [▶] Version B is split into layers: interface, logic, state and tests, and each file has one job. [▶] Nobody sees this on day one. It shows up with every next change. In A, every new feature lands in that one big file.",
     render: () => (
       <Slide kicker="Code x-ray" title="The difference is in the code." size="sm">
         <XRay apps={['A', 'B']} />
@@ -598,8 +588,7 @@ export const DECK: SlideDef[] = [
     id: 'callback',
     section: 'Who reads the code?',
     steps: 2,
-    notes:
-      'Last week you heard that a responsible vibe coder reads the code and checks the tests. I agree with the goal. But from my work, the reality looks different.',
+    notes: "Last week you heard that a responsible vibe coder reads the code and checks the tests. I agree with the goal. [▶] But from my work, the reality looks different.",
     render: () => (
       <Slide kicker="Last week" center>
         <R at={0}>
@@ -617,8 +606,7 @@ export const DECK: SlideDef[] = [
     id: 'burden',
     section: 'Who reads the code?',
     steps: 3,
-    notes:
-      "Writing code used to be the longest part of the job. Now the AI writes it in minutes, and the hard part has moved to review. In GitLab's 2026 report, 85% agree that AI moved the bottleneck from writing code to reviewing it. Bain found that teams finish about 21% more tasks, but spend 91% more time on review. There is simply too much code to read.",
+    notes: "Writing code used to be the longest part of the job. Now the AI writes it in minutes, and the hard part has moved to review. In GitLab's 2026 report, 85% agree that AI moved the bottleneck from writing code to reviewing it. [▶] Bain found that teams finish about 21% more tasks, [▶] but spend 91% more time on review. There is simply too much code to read.",
     render: () => (
       <Slide kicker="The burden moved" title={<>Writing → <span className="hl-amber">reviewing.</span></>} size="md">
         <div className="grid3" style={{ gap: 60 }}>
@@ -634,8 +622,7 @@ export const DECK: SlideDef[] = [
     id: 'no-reading',
     section: 'Who reads the code?',
     steps: 3,
-    notes:
-      "So in practice, we don't read the code anymore. Agents review the code, against rules that we define for the project. And we spend our time on the result: does it work, and how does it work. But the code still has to be good. If it isn't, you can't build on it, and sooner or later the project falls apart.",
+    notes: "So in practice, we don't read the code anymore. Agents review the code, against rules that we define for the project. [▶] And we spend our time on the result: does it work, and how does it work. [▶] But the code still has to be good. If it isn't, you can't build on it, and sooner or later the project falls apart.",
     render: () => (
       <Slide kicker="How it works now" title="Nobody reads the code anymore." size="md">
         <Items
@@ -658,8 +645,7 @@ export const DECK: SlideDef[] = [
     id: 'architecture',
     section: 'Who reads the code?',
     steps: 3,
-    notes:
-      "Can't the AI just design a good architecture by itself? It can design one. But for the problem it sees, not the one you have. Your project may be much bigger than the prompt says, and nobody told the agent. A study of 300 repositories found that AI-generated code works, but lacks architectural judgment: it stops at good enough and avoids refactoring. And a study from May 2026 showed that as the system grows, working AI code slowly rots.",
+    notes: "Can't the AI just design a good architecture by itself? It can design one. But for the problem it sees, not the one you have. Your project may be much bigger than the prompt says, and nobody told the agent. [▶] A study of 300 repositories found that AI-generated code works, but lacks architectural judgment: it stops at good enough and avoids refactoring. [▶] And a study from May 2026 showed that as the system grows, working AI code slowly rots.",
     render: () => (
       <Slide kicker="Architecture">
         <R at={0}>
@@ -689,8 +675,7 @@ export const DECK: SlideDef[] = [
     id: 'rules',
     section: 'Who reads the code?',
     steps: 3,
-    notes:
-      'So the work moves to the start. The better the rules you set at the beginning, for architecture and for code style, the better the project is in the places nobody looks at. And the longer it survives. The rest of this talk is about the tools to do exactly that.',
+    notes: "So the work moves to the start. The better the rules you set at the beginning, for architecture and for code style, [▶] the better the project is in the places nobody looks at. [▶] And the longer it survives. The rest of this talk is about the tools to do exactly that.",
     render: () => (
       <Slide kicker="The takeaway" title="Rules first." size="md">
         <div style={{ display: 'flex', alignItems: 'center', gap: 40, fontSize: 48 }}>
@@ -720,8 +705,7 @@ export const DECK: SlideDef[] = [
     id: 'claude-md',
     section: 'Tools',
     steps: 2,
-    notes:
-      'The first and simplest tool is a rules file, like CLAUDE.md. The agent reads it at the start of every session. It is the project\'s memory: the architecture, the style, and what it must never do. This is where your assumptions about the project go, the ones the agent cannot guess.',
+    notes: "The first and simplest tool is a rules file, like CLAUDE.md. It is the project's memory: the architecture, the style, and what the agent must never do. [▶] The agent reads it at the start of every session. This is where your assumptions about the project go, the ones the agent cannot guess.",
     render: () => (
       <Slide kicker="Tool 1 · basic" title="CLAUDE.md" size="md">
         <div className="grid2" style={{ alignItems: 'center', gridTemplateColumns: '1.2fr 1fr' }}>
@@ -742,7 +726,7 @@ export const DECK: SlideDef[] = [
     id: 'plan-mode',
     section: 'Tools',
     steps: 2,
-    notes: 'The next step was plan mode. The agent first writes a plan and only reads files. You approve the plan, and only then it writes code. That was the standard way to work for a long time.',
+    notes: "The next step was plan mode. The agent first writes a plan and only reads files. [▶] You approve the plan, and only then it writes code. That was the standard way to work for a long time.",
     render: () => (
       <Slide kicker="Tool 2 · how we used to plan" title="Plan mode." size="md">
         <div style={{ display: 'flex', alignItems: 'center', gap: 50 }}>
@@ -761,8 +745,7 @@ export const DECK: SlideDef[] = [
     id: 'skill',
     section: 'Tools',
     steps: 4,
-    notes:
-      'Then came skills. A skill is just a folder with an instruction file and optional scripts. Think of it as an onboarding guide for a new hire. The clever part is how it loads. At first the agent only knows its name and description. If the task matches, it reads the instructions. And only if needed, the extra files. That is why you can have dozens of skills without overloading the agent.',
+    notes: "Then came skills. A skill is just a folder with an instruction file and optional scripts. Think of it as an onboarding guide for a new hire. The clever part is how it loads. [▶] At first the agent only knows its name and description. [▶] If the task matches, it reads the instructions. [▶] And only if needed, the extra files. That is why you can have dozens of skills without overloading the agent.",
     render: () => (
       <Slide kicker="Tool 3" title="A skill is a folder." size="md">
         <div className="grid2" style={{ gridTemplateColumns: '1fr 1.2fr', alignItems: 'center' }}>
@@ -793,8 +776,7 @@ export const DECK: SlideDef[] = [
     id: 'grill-me',
     section: 'Tools',
     steps: 3,
-    notes:
-      "And one of the most basic skills is grill-me. Instead of the agent writing a plan for you to approve, it interviews you, one question at a time, until the plan is clear. In my opinion it replaces plan mode. In version C I used a stronger version of the same idea, called deep-interview. Here is a real question it asked me.",
+    notes: "And one of the most basic skills is grill-me. Instead of the agent writing a plan for you to approve, it interviews you, one question at a time, until the plan is clear. In my opinion it replaces plan mode. In version C I used a stronger version of the same idea, called deep-interview. [▶] Here is a real question it asked me. [▶] Six rounds of questions, and at the end a spec with 29 acceptance criteria.",
     render: () => (
       <Slide kicker="Tool 4 · a basic skill" title={<>grill-me <span style={{ color: 'var(--muted)' }}>replaces plan mode.</span></>} size="md">
         <R at={0}>
@@ -824,8 +806,7 @@ export const DECK: SlideDef[] = [
     id: 'subagent',
     section: 'Tools',
     steps: 3,
-    notes:
-      "Why split the work at all? On the left is the problem. One agent reads and writes everything into one context, and your requirements slowly fade under all the code and logs. On the right is the fix: a subagent. It starts with a fresh context, does one job, and only the result goes back. It's not free. Every subagent uses its own tokens, so you use them for big jobs that can be separated.",
+    notes: "Why split the work at all? On the left is the problem. One agent reads and writes everything into one context, [▶] and your requirements slowly fade under all the code and logs. [▶] On the right is the fix: a subagent. It starts with a fresh context, does one job, and only the result goes back. It's not free. Every subagent uses its own tokens, so you use them for big jobs that can be separated.",
     render: () => {
       const step = useStep()
       return (
@@ -861,8 +842,7 @@ export const DECK: SlideDef[] = [
     id: 'pipeline',
     section: 'Tools',
     steps: 5,
-    notes:
-      "Put it together and you get a pipeline. This is an example of what one can look like. The planner turns the prompt into requirements and tests. The builder writes the code. The tester runs the app and reports what failed. The reviewer checks the code against the project's rules. And when something fails, it goes back to the builder, until everything passes. You write a process like this once, and it runs every time.",
+    notes: "Put it together and you get a pipeline. This is an example of what one can look like. The planner turns the prompt into requirements and tests. [▶] The builder writes the code. [▶] The tester runs the app and reports what failed. [▶] The reviewer checks the code against the project's rules. [▶] And when something fails, it goes back to the builder, until everything passes. You write a process like this once, and it runs every time.",
     render: () => (
       <Slide kicker="Tool 6 · an example" title="A pipeline." size="md">
         <Flow
@@ -884,8 +864,7 @@ export const DECK: SlideDef[] = [
     id: 'what-c',
     section: 'Version C',
     steps: 4,
-    notes:
-      "For version C I did not build my own pipeline. I used a ready-made library of agents called oh-my-claudecode. It started with the same engineer prompt as B. First deep-interview asked me questions until the spec was clear. Then autopilot built the app. And at the end, three reviewers checked it: an architect, a code reviewer and a security reviewer. Same prompt, different process.",
+    notes: "For version C I did not build my own pipeline. I used a ready-made library of agents called oh-my-claudecode. It started with the same engineer prompt as B. First deep-interview asked me questions until the spec was clear. [▶] Then autopilot built the app. [▶] And at the end, three reviewers checked it: an architect, a code reviewer and a security reviewer. [▶] Same prompt, different process.",
     render: () => (
       <Slide kicker="Version C · what I actually used" title="A ready-made agent library." size="md">
         <Flow
@@ -935,8 +914,7 @@ export const DECK: SlideDef[] = [
     id: 'arch-test',
     section: 'Version C',
     steps: 5,
-    notes:
-      "And here is my favourite thing from version C. Nobody asked for it, but the agents wrote the architecture rules down as a test. Components never call fetch. Services contain no React. Only the NBP client talks to the network. And no tax rates are hidden in the calculation code. If any agent breaks a rule later, this test fails. Nobody has to read the code. The rules check it.",
+    notes: "And here is my favourite thing from version C. Nobody asked for it, but the agents wrote the architecture rules down as a test. [▶] Components never call fetch. [▶] Services contain no React. [▶] Only the NBP client talks to the network. [▶] And no tax rates are hidden in the calculation code. If any agent breaks a rule later, this test fails. Nobody has to read the code. The rules check it.",
     render: () => (
       <Slide kicker="Version C" title={<>Rules as a <span className="hl-teal">test.</span></>} size="md">
         <div className="grid2" style={{ gridTemplateColumns: '1.6fr 1fr', alignItems: 'center' }}>
@@ -960,8 +938,7 @@ export const DECK: SlideDef[] = [
     id: 'cost',
     section: 'Version C',
     steps: 4,
-    notes:
-      "And what did the extra process cost? These numbers come from the session logs. Time is the time the model was actually working. Cost is the API price equivalent, I pay a flat subscription. A took about 10 minutes and 3 dollars. B took about 21 minutes and 7.70. C took about 23 minutes and 9.10, including the interview. So C cost only about 18% more than B, and it got an interview, three reviews and an architecture test.",
+    notes: "And what did the extra process cost? These numbers come from the session logs. Time is the time the model was actually working. Cost is the API price equivalent, I pay a flat subscription. A took about 10 minutes and 3 dollars. [▶] B took about 21 minutes and 7.70. [▶] C took about 23 minutes and 9.10, including the interview. [▶] So C cost only about 18% more than B, and it got an interview, three reviews and an architecture test.",
     render: () => {
       const step = useStep()
       return (
@@ -1006,8 +983,7 @@ export const DECK: SlideDef[] = [
     id: 'test-result',
     section: 'Test the result',
     steps: 3,
-    notes:
-      "So if nobody reads the code, what do I spend my time on? On the result. I check carefully that the app does what I need, and how it does it. And the edge cases that are hard to click through by hand, I don't test myself anymore. I send an agent.",
+    notes: "So if nobody reads the code, what do I spend my time on? On the result. I check carefully that the app does what I need, and how it does it. [▶] And the edge cases that are hard to click through by hand, I don't test myself anymore. I send an agent. [▶] For that, the agent needs hands and eyes in a browser.",
     render: () => (
       <Slide kicker="Your job now" title="Test the result, not the code." size="md">
         <Items
@@ -1028,8 +1004,7 @@ export const DECK: SlideDef[] = [
     id: 'mcp',
     section: 'Test the result',
     steps: 3,
-    notes:
-      "For that we need MCP. The easiest way to think about it: MCP is USB-C for AI. Before, every tool had its own cable. Every browser, database or design tool needed its own integration. MCP is one standard plug. An API is a manual written for programmers. MCP is the same manual, written so that the AI itself knows when and how to use the tool.",
+    notes: "For that we need MCP. The easiest way to think about it: MCP is USB-C for AI. Before, every tool had its own cable. Every browser, database or design tool needed its own integration. [▶] MCP is one standard plug. [▶] An API is a manual written for programmers. MCP is the same manual, written so that the AI itself knows when and how to use the tool.",
     render: () => (
       <Slide kicker="MCP" title="USB-C for AI." size="md">
         <McpPlug />
@@ -1045,8 +1020,7 @@ export const DECK: SlideDef[] = [
     id: 'playwright',
     section: 'Test the result',
     steps: 5,
-    notes:
-      "One example is Playwright through MCP. The agent opens the app in a real browser, types values, clicks through it like a user, takes screenshots and reports what broke. For example: what happens with a salary of zero, a huge salary, or when the currency API is down. These are the cases I would never have the patience to test by hand.",
+    notes: "One example is Playwright through MCP. The agent opens the app in a real browser, [▶] types values, [▶] clicks through it like a user, [▶] takes screenshots [▶] and reports what broke. For example: what happens with a salary of zero, a huge salary, or when the currency API is down. These are the cases I would never have the patience to test by hand.",
     render: () => {
       const step = useStep()
       const log = [
@@ -1139,8 +1113,7 @@ export const DECK: SlideDef[] = [
     id: 'seventy',
     section: 'Risks',
     steps: 2,
-    notes:
-      "There's even a name for this: the 70% problem. AI gets you to about 70% of a working product incredibly fast. The last 30% is the slow part, and that part is yours: edge cases, security, performance and maintenance. Our experiment showed the same: all versions had all the features, and the difference was hiding in the last stretch.",
+    notes: "There's even a name for this: the 70% problem. AI gets you to about 70% of a working product incredibly fast. [▶] The last 30% is the slow part, and that part is yours: edge cases, security, performance and maintenance. Our experiment showed the same: all versions had all the features, and the difference was hiding in the last stretch.",
     render: () => {
       const step = useStep()
       return (
@@ -1165,7 +1138,7 @@ export const DECK: SlideDef[] = [
     section: 'Finale',
     steps: 2,
     panel: { kind: 'poll', id: 'need-2', question: NEED_Q, options: YES_NO },
-    notes: 'Remember the question from the beginning? Same one again. If AI writes the code, do you still need to know programming? Vote on your phone. ... And here is the comparison with the first time.',
+    notes: "Remember the question from the beginning? Same one again. If AI writes the code, do you still need to know programming? Vote on your phone. [▶] And here is the comparison with the first time.",
     render: () => (
       <Slide kicker="Same question again" title={NEED_Q} size="md">
         <R at={0} until={0}>
@@ -1181,8 +1154,7 @@ export const DECK: SlideDef[] = [
     id: 'closing',
     section: 'Finale',
     steps: 2,
-    notes:
-      "My answer: AI didn't replace developers, it replaced typing. You don't read every line anymore. You set the rules, you build the process, and you check the result. You're the senior now, and the AI is your very fast and very confident junior. And a junior is only as good as the rules you give it.",
+    notes: "My answer: AI didn't replace developers, it replaced typing. [▶] You don't read every line anymore. You set the rules, you build the process, and you check the result. You're the senior now, and the AI is your very fast and very confident junior. And a junior is only as good as the rules you give it.",
     render: () => (
       <Slide center>
         <R at={0}>
@@ -1223,7 +1195,7 @@ export const DECK: SlideDef[] = [
     section: 'One more thing',
     steps: 2,
     panel: { kind: 'end' },
-    notes: 'One more thing before you go. They keep scaring us. AI will replace us. They will fire all of us.',
+    notes: "One more thing before you go. [▶] They keep scaring us. AI will replace us. They will fire all of us.",
     render: () => (
       <Slide kicker="One more thing" center>
         <R at={0}>
@@ -1256,8 +1228,7 @@ export const DECK: SlideDef[] = [
     section: 'One more thing',
     steps: 3,
     panel: { kind: 'end' },
-    notes:
-      "Well. Here are some headlines from the last months. CBS, the BBC, the Wall Street Journal. Oracle, Amazon, Meta, Microsoft, Monday.com. Thousands of people at once, and more and more companies point to AI. So… well, never mind. Thank you!",
+    notes: "Well. Here are some headlines from the last months. CBS, the BBC, the Wall Street Journal. Oracle, Amazon, Meta, Microsoft, Monday.com. Thousands of people at once, and more and more companies point to AI. [▶] So… well, never mind. [▶] Thank you! Do you have any questions?",
     render: () => {
       const step = useStep()
       // [left, top, width, rotation] on the 1920x1080 stage
