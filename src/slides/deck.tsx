@@ -1214,7 +1214,7 @@ export const DECK: SlideDef[] = [
     section: 'One more thing',
     steps: 1,
     panel: { kind: 'end' },
-    notes: "But as you've seen today, AI still needs programmers. And a new developer is like a new ape joining the troop: apes together strong. They can't fire the whole troop, right?",
+    notes: "But as you've seen today, AI still needs programmers. And a new developer is like a new ape joining the troop. They can't fire the whole troop, right?",
     render: () => <ImageSlide src="img/apes-together.jpg" label="Apes together strong" />,
   },
   {
@@ -1222,7 +1222,7 @@ export const DECK: SlideDef[] = [
     section: 'One more thing',
     steps: 3,
     panel: { kind: 'end' },
-    notes: "Well. Here are some headlines from the last few months. Amazon, Meta, Oracle, thousands of people at once. [▶] So… never mind. [▶] Thanks for listening! Any questions?",
+    notes: "Well… [▶] [▶] Any questions?",
     render: () => {
       const step = useStep()
       // [left, top, width, rotation] on the 1920x1080 stage
