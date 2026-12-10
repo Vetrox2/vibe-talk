@@ -1,4 +1,4 @@
-# Vibe engineering: the talk
+# Same AI. Different results. (the talk)
 
 The presentation for the English class, as a web app. The slides run on the projector, and the audience's phones follow along live: polls, testing the NettoPL apps, rating them, and a quiz.
 
@@ -30,3 +30,4 @@ npm install
 npm run dev
 npm test
 ```
+- Avatars: Notionists by Zoish (CC0 1.0), generated with DiceBear.

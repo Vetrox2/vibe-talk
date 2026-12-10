@@ -239,17 +239,20 @@ export function McpPlug() {
 }
 
 /* ---------------- Live widgets (presenter only) ---------------- */
+const avatarSrc = (id?: string | null) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.svg`
+
 export function JoinCounter() {
   const { players, connected } = useLive()
+  if (!connected) return <div style={{ fontSize: 30, color: 'var(--muted)' }}>offline mode</div>
+  const shown = players.slice(-14)
   return (
-    <div style={{ fontSize: 44, color: 'var(--muted)' }}>
-      {connected ? (
-        <>
-          <span style={{ color: 'var(--teal)', fontWeight: 800, fontSize: 72 }}>{players.length}</span> joined
-        </>
-      ) : (
-        'offline mode'
-      )}
+    <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div style={{ display: 'flex' }}>
+        {shown.map((p, i) => (
+          <motion.img key={p.device_id} src={avatarSrc(p.avatar)} alt="" initial={{ scale: 0 }} animate={{ scale: 1 }} style={{ width: 54, height: 54, borderRadius: '50%', marginLeft: i ? -16 : 0, border: '3px solid var(--bg)' }} />
+        ))}
+      </div>
+      <div style={{ fontSize: 34, color: 'var(--text)', fontWeight: 700 }}>{players.length}</div>
     </div>
   )
 }
@@ -325,14 +328,15 @@ export function QuizStage() {
 
   if (finished) {
     const board = leaderboard(answers, players, QUIZ_CORRECT).slice(0, 5)
+    const av = new Map(players.map((p) => [p.device_id, p.avatar]))
     return (
       <Box>
         <div style={{ fontSize: 40, color: 'var(--muted)', marginBottom: 30 }}>Final ranking</div>
         {board.length === 0 && <div style={{ fontSize: 40 }}>No answers yet.</div>}
         {board.map((r, i) => (
           <motion.div key={r.device_id} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: (board.length - i) * 0.4 }} style={{ display: 'flex', justifyContent: 'space-between', fontSize: i === 0 ? 72 : 52, padding: '14px 0', borderBottom: '2px solid var(--line)', color: i === 0 ? 'var(--amber)' : 'var(--text)', fontWeight: i === 0 ? 800 : 600 }}>
-            <span>
-              {i + 1}. {r.nickname}
+            <span style={{ display: 'flex', alignItems: 'center', gap: 22 }}>
+              {i + 1}. <img src={avatarSrc(av.get(r.device_id))} alt="" style={{ width: i === 0 ? 90 : 66, height: i === 0 ? 90 : 66, borderRadius: '50%' }} /> {r.nickname}
             </span>
             <span className="mono">{r.points}</span>
           </motion.div>

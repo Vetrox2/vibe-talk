@@ -292,7 +292,7 @@ export const DECK: SlideDef[] = [
     section: 'Recap',
     steps: 2,
     notes:
-      'Last week you heard about vibe coding. Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. I call it vibe engineering.',
+      'Last week you heard about vibe coding. Today I want to go one level up. Not one prompt and good vibes, but a process around the AI. Vibe coding like a pro.',
     render: () => (
       <Slide center>
         <R at={0}>
@@ -301,8 +301,8 @@ export const DECK: SlideDef[] = [
           </div>
         </R>
         <R at={1}>
-          <div className="title" style={{ fontSize: 140, marginTop: 30 }}>
-            Today: <span className="hl-teal">vibe engineering.</span>
+          <div className="title" style={{ fontSize: 124, marginTop: 30 }}>
+            Today: <span className="hl-teal">vibe coding like a pro.</span>
           </div>
         </R>
       </Slide>

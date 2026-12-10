@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { APP_URLS, REPO_URLS } from '../config'
 import { useSessionState, useTable } from '../lib/live'
 import { RATE_CRITERIA, QUIZ_TIME_MS, answerPoints } from '../lib/scoring'
-import { deviceId, savedNickname, saveNickname, sb } from '../lib/sb'
+import { deviceId, savedAvatar, saveAvatar, savedNickname, saveNickname, sb } from '../lib/sb'
 import type { AppId, Panel } from '../lib/types'
 import { QUIZ } from '../quiz'
 
@@ -22,16 +22,16 @@ export function Phone() {
   // Make sure this device is registered (for the join counter and the quiz ranking).
   useEffect(() => {
     if (!nick) return
-    sb.from('players').insert({ device_id: deviceId(), nickname: nick }).then(() => undefined)
+    sb.from('players').upsert({ device_id: deviceId(), nickname: nick, avatar: savedAvatar() }).then(() => undefined)
   }, [nick])
 
-  if (!nick) return <NickForm onDone={(n) => { saveNickname(n); setNick(n) }} />
+  if (!nick) return <NickForm onDone={(n, av) => { saveAvatar(av); saveNickname(n); setNick(n) }} />
 
   return (
     <div className="phone">
       <div className="phone-head">
-        <span>
-          Vibe engineering · <b>{nick}</b>
+        <span className="me">
+          <img src={avatarUrl(savedAvatar())} alt="" /> <b>{nick}</b>
         </span>
         <span style={{ color: online ? 'var(--green)' : 'var(--red)' }}>{online ? '● live' : '● offline'}</span>
       </div>
@@ -40,53 +40,61 @@ export function Phone() {
   )
 }
 
-const ADJ = ['Turbo', 'Senior', 'Vibing', 'Async', 'Caffeinated', 'Stack', 'Prompt', 'Rogue', 'Lazy', 'Quantum', 'Hotfix', 'Legacy']
-const NOUN = ['Gorilla', 'Orangutan', 'Monke', 'Chimp', 'Baboon', 'Lemur', 'Gibbon', 'Macaque']
-const AVATARS = ['🦍', '🦧', '🐒', '🐵', '🙈', '🤖', '👾', '🧠']
+const ADJ = ['Turbo', 'Senior', 'Async', 'Caffeinated', 'Rogue', 'Lazy', 'Quantum', 'Hotfix', 'Legacy', 'Prompt']
+const NOUN = ['Gorilla', 'Orangutan', 'Chimp', 'Baboon', 'Lemur', 'Gibbon', 'Coder', 'Intern']
+const AVATARS = Array.from({ length: 12 }, (_, i) => `a${i + 1}`)
 const randomNick = () => `${ADJ[Math.floor(Math.random() * ADJ.length)]} ${NOUN[Math.floor(Math.random() * NOUN.length)]}`
+export const avatarUrl = (id: string | null | undefined) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.svg`
 
-function NickForm({ onDone }: { onDone: (n: string) => void }) {
+function NickForm({ onDone }: { onDone: (n: string, avatar: string) => void }) {
   const [v, setV] = useState('')
   const [avatar, setAvatar] = useState(() => AVATARS[Math.floor(Math.random() * AVATARS.length)])
   const { rows: players } = useTable('players')
-  const submit = () => {
-    const name = (v.trim() || randomNick()).slice(0, 20)
-    onDone(`${avatar} ${name}`)
-  }
+  const submit = () => onDone((v.trim() || randomNick()).slice(0, 24), avatar)
   return (
     <div className="phone landing">
-      <div className="blob b1" />
-      <div className="blob b2" />
-      <div className="blob b3" />
       <form className="landing-inner" onSubmit={(e) => { e.preventDefault(); submit() }}>
-        <div className="live-pill">
-          <i /> LIVE · {players.length} {players.length === 1 ? 'person' : 'people'} in
+        <div className="live-line">
+          <i /> {players.length} {players.length === 1 ? 'person' : 'people'} here
         </div>
         <h1 className="landing-title">
-          Vibe
+          Same AI.
           <br />
-          <span>engineering.</span>
+          Different results.
         </h1>
-        <p className="landing-sub">Polls, live apps to break and a quiz with a ranking. Everything shows up right here.</p>
+        <div className="abc" aria-hidden="true">
+          {[['A', 'var(--coral)', '38%'], ['B', 'var(--teal)', '78%'], ['C', 'var(--amber)', '100%']].map(([l, c, w]) => (
+            <div className="abc-row" key={l}>
+              <span>{l}</span>
+              <div className="abc-track">
+                <div className="abc-bar" style={{ background: c, ['--w' as string]: w }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="landing-sub">Three apps, built by the same AI. You'll test them, vote and play a quiz at the end.</p>
 
-        <div className="landing-card">
-          <div className="lbl">Pick your avatar</div>
+        <fieldset className="pick">
+          <legend>Pick an avatar</legend>
           <div className="avatars">
             {AVATARS.map((a) => (
-              <button type="button" key={a} className={`av${a === avatar ? ' sel' : ''}`} onClick={() => setAvatar(a)}>
-                {a}
+              <button type="button" key={a} className={`av${a === avatar ? ' sel' : ''}`} onClick={() => setAvatar(a)} aria-pressed={a === avatar} aria-label={`Avatar ${a.slice(1)}`}>
+                <img src={avatarUrl(a)} alt="" />
               </button>
             ))}
           </div>
-          <div className="lbl" style={{ marginTop: 16 }}>Nickname for the quiz</div>
+        </fieldset>
+
+        <label className="name-field">
+          <span>Your name in the quiz</span>
           <div className="nick-row">
-            <input className="input" maxLength={20} value={v} onChange={(e) => setV(e.target.value)} placeholder="e.g. Turbo Gorilla" />
-            <button type="button" className="dice" onClick={() => setV(randomNick())} aria-label="Random nickname">
-              🎲
+            <input className="input" maxLength={24} value={v} onChange={(e) => setV(e.target.value)} placeholder="Turbo Gorilla" />
+            <button type="button" className="dice" onClick={() => setV(randomNick())}>
+              Random
             </button>
           </div>
-          <button className="btn join">Join the talk →</button>
-        </div>
+        </label>
+        <button className="btn join">Join</button>
       </form>
     </div>
   )
@@ -115,7 +123,7 @@ function Waiting({ title }: { title: string }) {
   return (
     <div className="phone-wait">
       <div>
-        <div className="pulse">👀</div>
+        <img className="pulse" src={avatarUrl(savedAvatar())} alt="" />
         <h1>{title}</h1>
         <p>This screen changes by itself when there's something to do.</p>
       </div>
