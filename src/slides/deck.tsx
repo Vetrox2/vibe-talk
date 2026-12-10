@@ -49,20 +49,6 @@ function ImageSlide({ src, label, pad = 40 }: { src: string; label: string; pad?
   )
 }
 
-/** A headline screenshot from public/img/news-N.png, or a text card until it is added. */
-function NewsShot({ n, date, headline, source }: { n: number; date: string; headline: string; source: string }) {
-  const [missing, setMissing] = useState(false)
-  if (!missing)
-    return <img src={`img/news-${n}.png`} alt={headline} onError={() => setMissing(true)} style={{ width: '100%', borderRadius: 16, boxShadow: '0 20px 50px rgba(0,0,0,0.5)', display: 'block' }} />
-  return (
-    <div className="card" style={{ background: '#f3efe6', color: '#12151c', borderColor: '#f3efe6' }}>
-      <div style={{ fontSize: 22, color: '#6b7189', marginBottom: 10 }}>
-        {source} · {date}
-      </div>
-      <div style={{ fontSize: 40, fontWeight: 800, lineHeight: 1.15, fontFamily: 'Georgia, serif' }}>{headline}</div>
-    </div>
-  )
-}
 
 
 function VideoSlide({ app, label }: { app: AppId; label: string }) {
@@ -1257,42 +1243,44 @@ export const DECK: SlideDef[] = [
     steps: 3,
     panel: { kind: 'end' },
     notes:
-      "Well. Here are some news from the last months. Amazon, Meta, Intuit, Oracle, Barclays. Thousands of people at once. And in November alone, US companies blamed AI for about 21 thousand job cuts. So… well, never mind. Thank you!",
+      "Well. Here are some headlines from the last months. CBS, the BBC, the Wall Street Journal. Oracle, Amazon, Meta, Microsoft, Monday.com. Thousands of people at once, and more and more companies point to AI. So… well, never mind. Thank you!",
     render: () => {
       const step = useStep()
-      const news = [
-        ['Jan 2026', 'Amazon cuts 16,000 corporate jobs', -4, 'CBS News'],
-        ['May 2026', 'Meta lays off 8,000, shifts money to AI', 3, 'CBS News'],
-        ['2026', 'Intuit cuts 17% of staff to focus on AI', -2, 'CBS News'],
-        ['FY 2026', 'Oracle sheds ~21,000 jobs in restructuring', 4, 'Reuters via Gulf News'],
-        ['Oct 2026', 'Barclays to cut ~5,000 jobs as it uses more AI', -3, 'Gulf News'],
-        ['Dec 2026', 'US firms blame AI for ~21,000 cuts in November', 2, 'Challenger, Gray & Christmas'],
-      ] as const
+      // [left, top, width, rotation] on the 1920x1080 stage
+      const pile: [number, number, number, number][] = [
+        [70, 90, 640, -3],
+        [1180, 70, 620, 2.5],
+        [600, 200, 700, -1.5],
+        [60, 460, 900, 2],
+        [1050, 400, 760, -2.5],
+        [380, 680, 700, 1.5],
+        [1120, 720, 680, -1],
+      ]
       return (
-        <div className="slide">
-          <div style={{ position: 'relative', height: 600 }}>
-            {news.map(([d, h, rot, src], i) => (
-              <motion.div
-                key={h}
-                initial={{ opacity: 0, y: -80, rotate: 0 }}
-                animate={{ opacity: step >= 2 ? 0.25 : 1, y: 0, rotate: rot }}
-                transition={{ delay: step === 0 ? i * 0.35 : 0, type: 'spring', stiffness: 140, damping: 16 }}
-                style={{ position: 'absolute', left: (i % 3) * 560, top: Math.floor(i / 3) * 270 + (i % 2) * 24 - 30, width: 520 }}
-              >
-                <NewsShot n={i + 1} date={d} headline={h} source={src} />
-              </motion.div>
-            ))}
+        <div className="slide" style={{ padding: 0 }}>
+          {pile.map(([left, top, width, rot], i) => (
+            <motion.img
+              key={i}
+              src={`img/news-${i + 1}.png`}
+              alt=""
+              initial={{ opacity: 0, y: -120, rotate: 0, scale: 1.1 }}
+              animate={{ opacity: step >= 1 ? 0.12 : 1, y: 0, rotate: rot, scale: 1 }}
+              transition={{ delay: step === 0 ? i * 0.45 : 0, type: 'spring', stiffness: 150, damping: 17 }}
+              style={{ position: 'absolute', left, top, width, borderRadius: 12, background: '#fff', padding: 14, boxShadow: '0 24px 60px rgba(0,0,0,0.55)' }}
+            />
+          ))}
+          <div style={{ position: 'absolute', left: 0, right: 0, top: 380, textAlign: 'center' }}>
+            <R at={1}>
+              <div className="title" style={{ fontSize: 160, textShadow: '0 8px 40px rgba(0,0,0,0.9)' }}>
+                Well… <span className="hl-amber">never mind.</span>
+              </div>
+            </R>
+            <R at={2}>
+              <div style={{ fontSize: 70, fontWeight: 700, marginTop: 20, textShadow: '0 6px 30px rgba(0,0,0,0.9)' }}>
+                Thank you! <span className="hl-teal">Questions?</span>
+              </div>
+            </R>
           </div>
-          <R at={1}>
-            <div className="title" style={{ fontSize: 130, textAlign: 'center' }}>
-              Well… <span className="hl-amber">never mind.</span>
-            </div>
-          </R>
-          <R at={2}>
-            <div style={{ textAlign: 'center', fontSize: 64, fontWeight: 700, marginTop: 10 }}>
-              Thank you! <span className="hl-teal">Questions?</span>
-            </div>
-          </R>
         </div>
       )
     },
@@ -1317,6 +1305,7 @@ export const DECK: SlideDef[] = [
             'Zhu, Tsantalis, Rigby, "AI-Generated Smells", arXiv 2605.02741 (May 2026)',
             'Veracode, 2026 GenAI Code Security Report (Jul 2026)',
             'Fortune; Jason Lemkin (Jul 2025): Replit database deletion',
+            'Closing headlines: CBS News (May 2026), Gulf News (Oct 2026), TechRepublic (Oct 2026), WSJ, BBC (Apr 2026), monday.com (Jul 2026)',
             'Lovable: security researcher scan (2025), disputed by the vendor',
             'Addy Osmani, "The 70% problem"',
             'Karpathy on X (Jan 2023, Feb 2025); Collins Word of the Year 2025',
