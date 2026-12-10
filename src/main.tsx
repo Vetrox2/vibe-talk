@@ -12,8 +12,12 @@ function Router() {
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
-  if (hash.startsWith('#/present')) return <Presenter />
   if (hash.startsWith('#/notes')) return <Notes />
+  if (hash.startsWith('#/present')) return <Presenter />
+  // Plain paths too (/vibe-talk/present, /vibe-talk/notes), served via 404.html on GitHub Pages.
+  const path = location.pathname.replace(/\/+$/, '')
+  if (path.endsWith('/notes')) return <Notes />
+  if (path.endsWith('/present') || path.endsWith('/presenter')) return <Presenter />
   return <Phone />
 }
 

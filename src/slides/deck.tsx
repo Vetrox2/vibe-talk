@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { PUBLIC_URL } from '../config'
 import type { AppId, Panel } from '../lib/types'
 import { QUIZ } from '../quiz'
-import { CountUp, Code, QR, R, Slide, useLive, useStep } from './ui'
+import { asset, CountUp, Code, QR, R, Slide, useLive, useStep } from './ui'
 import { Flow, JoinCounter, SideProjectVsBusiness, TopicSlots, Ladder, McpPlug, PollResult, QuizStage, RatingResult, VotesIn, XRay } from './visuals'
 
 export type SlideDef = {
@@ -37,7 +37,7 @@ function ImageOr({ src, children }: { src: string; children: ReactNode }) {
     const img = new Image()
     img.onload = () => setState('ok')
     img.onerror = () => setState('missing')
-    img.src = src
+    img.src = asset(src)
   }, [src])
   if (state === 'loading') return null
   return state === 'ok' ? <ImageSlide src={src} label="" /> : <div className="slide" style={{ padding: 0 }}>{children}</div>
@@ -56,7 +56,7 @@ function ImageSlide({ src, label, pad = 40 }: { src: string; label: string; pad?
           </div>
         </div>
       ) : (
-        <motion.img src={src} alt={label} onError={() => setMissing(true)} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 24 }} />
+        <motion.img src={asset(src)} alt={label} onError={() => setMissing(true)} initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', borderRadius: 24 }} />
       )}
     </div>
   )
@@ -75,7 +75,7 @@ function VideoSlide({ app, label }: { app: AppId; label: string }) {
         <div style={{ fontSize: 34, color: 'var(--amber)', fontWeight: 600 }}>📱 Version {app} is on your phone. Try to break it.</div>
       </div>
       <video
-        src={`video/${app}.mp4`}
+        src={asset(`video/${app}.mp4`)}
         autoPlay
         muted
         playsInline
@@ -1282,7 +1282,7 @@ export const DECK: SlideDef[] = [
           {pile.map(([left, top, width, rot], i) => (
             <motion.img
               key={i}
-              src={`img/news-${i + 1}.png`}
+              src={asset(`img/news-${i + 1}.png`)}
               alt=""
               initial={{ opacity: 0, y: -120, rotate: 0, scale: 1.1 }}
               animate={{ opacity: step >= 1 ? 0.12 : 1, y: 0, rotate: rot, scale: 1 }}

@@ -7,8 +7,8 @@ Live: https://vetrox2.github.io/vibe-talk/
 | Address | Who | What |
 |---|---|---|
 | `/vibe-talk/` | audience (QR on slide 1) | phone view |
-| `/vibe-talk/#/present` | presenter, projector | slides |
-| `/vibe-talk/#/notes` | presenter, laptop screen | speaker notes, timer, next slide |
+| `/vibe-talk/present` (or `/vibe-talk/#/present`) | presenter, projector | slides |
+| `/vibe-talk/notes` (or `/vibe-talk/#/notes`) | presenter, laptop screen | speaker notes, timer, next slide |
 
 ## Presenting
 1. Open `#/present` on the projector and enter the presenter PIN (only the presenter can change what phones show).

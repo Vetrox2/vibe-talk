@@ -3,6 +3,9 @@ import QRCode from 'qrcode'
 import { createContext, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Answer, Player, Vote } from '../lib/types'
 
+/** URL of a file in /public, correct on any page path. */
+export const asset = (p: string) => `${import.meta.env.BASE_URL}${p}`
+
 /** Current build step of the visible slide. */
 export const StepCtx = createContext(0)
 export const useStep = () => useContext(StepCtx)
