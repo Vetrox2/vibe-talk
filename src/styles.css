@@ -128,3 +128,29 @@ button { font: inherit; color: inherit; }
 .toast { background: var(--card-2); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
 .timer-bar { height: 6px; background: var(--card); border-radius: 4px; overflow: hidden; }
 .timer-bar div { height: 100%; background: var(--amber); }
+
+/* ---------- Phone landing ---------- */
+.landing { position: relative; overflow: hidden; justify-content: center; }
+.blob { position: fixed; border-radius: 50%; filter: blur(60px); opacity: 0.55; pointer-events: none; animation: float 9s ease-in-out infinite alternate; }
+.b1 { width: 320px; height: 320px; background: var(--teal); top: -120px; left: -100px; }
+.b2 { width: 280px; height: 280px; background: var(--amber); bottom: -80px; right: -120px; animation-delay: -3s; }
+.b3 { width: 200px; height: 200px; background: var(--coral); top: 40%; left: 55%; opacity: 0.35; animation-delay: -6s; }
+@keyframes float { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 50px) scale(1.15); } }
+.landing-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; padding: 8px 4px; }
+.live-pill { align-self: flex-start; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; background: rgba(18, 21, 28, 0.6); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(8px); }
+.live-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--red); animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+.landing-title { font-size: 54px; line-height: 0.95; letter-spacing: -0.04em; margin: 8px 0 0; font-weight: 800; }
+.landing-title span { background: linear-gradient(90deg, var(--teal), var(--amber)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.landing-sub { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.landing-card { margin-top: 8px; background: rgba(28, 32, 48, 0.78); border: 1px solid var(--line); border-radius: 22px; padding: 18px; backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 8px; }
+.landing-card .lbl { font-size: 13px; color: var(--muted); font-weight: 600; }
+.avatars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.av { font-size: 28px; background: #0d1017; border: 2px solid var(--line); border-radius: 14px; padding: 8px 0; cursor: pointer; transition: transform 0.15s; }
+.av.sel { border-color: var(--teal); background: #173a38; transform: scale(1.08); }
+.nick-row { display: flex; gap: 8px; }
+.dice { font-size: 22px; background: #0d1017; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; cursor: pointer; }
+.dice:active { transform: rotate(30deg); }
+.btn.join { margin-top: 8px; padding: 16px; font-size: 18px; background: linear-gradient(90deg, var(--teal), #7ee0c4); box-shadow: 0 10px 30px rgba(63, 208, 192, 0.3); }
+.pulse { font-size: 46px; margin-bottom: 14px; animation: bob 1.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }

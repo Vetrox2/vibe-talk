@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { APP_URLS, REPO_URLS } from '../config'
-import { useSessionState } from '../lib/live'
+import { useSessionState, useTable } from '../lib/live'
 import { RATE_CRITERIA, QUIZ_TIME_MS, answerPoints } from '../lib/scoring'
 import { deviceId, savedNickname, saveNickname, sb } from '../lib/sb'
 import type { AppId, Panel } from '../lib/types'
@@ -40,16 +40,52 @@ export function Phone() {
   )
 }
 
+const ADJ = ['Turbo', 'Senior', 'Vibing', 'Async', 'Caffeinated', 'Stack', 'Prompt', 'Rogue', 'Lazy', 'Quantum', 'Hotfix', 'Legacy']
+const NOUN = ['Gorilla', 'Orangutan', 'Monke', 'Chimp', 'Baboon', 'Lemur', 'Gibbon', 'Macaque']
+const AVATARS = ['🦍', '🦧', '🐒', '🐵', '🙈', '🤖', '👾', '🧠']
+const randomNick = () => `${ADJ[Math.floor(Math.random() * ADJ.length)]} ${NOUN[Math.floor(Math.random() * NOUN.length)]}`
+
 function NickForm({ onDone }: { onDone: (n: string) => void }) {
   const [v, setV] = useState('')
+  const [avatar, setAvatar] = useState(() => AVATARS[Math.floor(Math.random() * AVATARS.length)])
+  const { rows: players } = useTable('players')
+  const submit = () => {
+    const name = (v.trim() || randomNick()).slice(0, 20)
+    onDone(`${avatar} ${name}`)
+  }
   return (
-    <div className="phone">
-      <form className="phone-wait" onSubmit={(e) => { e.preventDefault(); if (v.trim()) onDone(v.trim().slice(0, 24)) }}>
-        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <h1>Vibe engineering</h1>
-          <p>Pick a nickname. You'll need it for the quiz at the end.</p>
-          <input className="input" autoFocus maxLength={24} value={v} onChange={(e) => setV(e.target.value)} placeholder="Nickname" />
-          <button className="btn" disabled={!v.trim()}>Join</button>
+    <div className="phone landing">
+      <div className="blob b1" />
+      <div className="blob b2" />
+      <div className="blob b3" />
+      <form className="landing-inner" onSubmit={(e) => { e.preventDefault(); submit() }}>
+        <div className="live-pill">
+          <i /> LIVE · {players.length} {players.length === 1 ? 'person' : 'people'} in
+        </div>
+        <h1 className="landing-title">
+          Vibe
+          <br />
+          <span>engineering.</span>
+        </h1>
+        <p className="landing-sub">Polls, live apps to break and a quiz with a ranking. Everything shows up right here.</p>
+
+        <div className="landing-card">
+          <div className="lbl">Pick your avatar</div>
+          <div className="avatars">
+            {AVATARS.map((a) => (
+              <button type="button" key={a} className={`av${a === avatar ? ' sel' : ''}`} onClick={() => setAvatar(a)}>
+                {a}
+              </button>
+            ))}
+          </div>
+          <div className="lbl" style={{ marginTop: 16 }}>Nickname for the quiz</div>
+          <div className="nick-row">
+            <input className="input" maxLength={20} value={v} onChange={(e) => setV(e.target.value)} placeholder="e.g. Turbo Gorilla" />
+            <button type="button" className="dice" onClick={() => setV(randomNick())} aria-label="Random nickname">
+              🎲
+            </button>
+          </div>
+          <button className="btn join">Join the talk →</button>
         </div>
       </form>
     </div>
@@ -79,6 +115,7 @@ function Waiting({ title }: { title: string }) {
   return (
     <div className="phone-wait">
       <div>
+        <div className="pulse">👀</div>
         <h1>{title}</h1>
         <p>This screen changes by itself when there's something to do.</p>
       </div>
