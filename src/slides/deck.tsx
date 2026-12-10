@@ -1,10 +1,10 @@
 import { motion } from 'motion/react'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { PUBLIC_URL } from '../config'
 import type { AppId, Panel } from '../lib/types'
 import { QUIZ } from '../quiz'
 import { CountUp, Code, QR, R, Slide, useLive, useStep } from './ui'
-import { Flow, JoinCounter, Ladder, McpPlug, PollResult, QuizStage, RatingResult, VotesIn, XRay } from './visuals'
+import { Flow, JoinCounter, SideProjectVsBusiness, TopicSlots, Ladder, McpPlug, PollResult, QuizStage, RatingResult, VotesIn, XRay } from './visuals'
 
 export type SlideDef = {
   id: string
@@ -29,6 +29,19 @@ const HANDS = [
 const NEED_Q = 'If AI writes the code, do you still need to know programming?'
 
 const wait = (title: string): Panel => ({ kind: 'wait', title })
+
+/** Shows public/<src> if it exists, otherwise the animated fallback. */
+function ImageOr({ src, children }: { src: string; children: ReactNode }) {
+  const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading')
+  useEffect(() => {
+    const img = new Image()
+    img.onload = () => setState('ok')
+    img.onerror = () => setState('missing')
+    img.src = src
+  }, [src])
+  if (state === 'loading') return null
+  return state === 'ok' ? <ImageSlide src={src} label="" /> : <div className="slide" style={{ padding: 0 }}>{children}</div>
+}
 
 /** Full-screen image (meme / photo) with no text. Placeholder until the file is added. */
 function ImageSlide({ src, label, pad = 40 }: { src: string; label: string; pad?: number }) {
@@ -168,7 +181,7 @@ export const DECK: SlideDef[] = [
       "Hey, what's up everyone! Vibe coding master here. While I talk, take out your phones and scan the code in the corner. You only scan it once. Pick a nickname, you'll need it for the quiz at the end.",
     render: () => (
       <>
-        <ImageSlide src="img/hello.jpg" label="Meme: hello" />
+        <ImageSlide src="img/hello.jpg" label="Hello" />
         <div style={{ position: 'absolute', right: 50, bottom: 50, textAlign: 'center', background: 'var(--bg)', padding: 14, borderRadius: 24 }}>
           <QR text={PUBLIC_URL} size={300} />
           <div style={{ marginTop: 8 }}>
@@ -198,7 +211,11 @@ export const DECK: SlideDef[] = [
     section: 'Hello',
     steps: 1,
     notes: 'So what am I going to talk about today? Of course, about nothing else than vibe coding.',
-    render: () => <ImageSlide src="img/topic.jpg" label="Meme: today's topic is vibe coding" />,
+    render: () => (
+      <ImageOr src="img/topic.jpg">
+        <TopicSlots />
+      </ImageOr>
+    ),
   },
   {
     id: 'last-week',
@@ -264,7 +281,11 @@ export const DECK: SlideDef[] = [
     steps: 1,
     notes:
       "And today we go further. We'll learn how to vibe code in a way that doesn't end with a mini project nobody wants to use. Except us. And maybe one friend we force to try it. Instead, we want software that can be used in a business and make money. Whether you are a freelancer, or work in a company. As a slave.",
-    render: () => <ImageSlide src="img/business.jpg" label="Meme: toy project vs. making money" />,
+    render: () => (
+      <ImageOr src="img/business.jpg">
+        <SideProjectVsBusiness />
+      </ImageOr>
+    ),
   },
   {
     id: 'hook',

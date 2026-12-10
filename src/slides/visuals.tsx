@@ -374,3 +374,107 @@ export function QuizStage() {
 function Box({ children }: { children: ReactNode }) {
   return <div style={{ display: 'flex', flexDirection: 'column' }}>{children}</div>
 }
+
+/* ---------------- Intro gags (original, animated) ---------------- */
+
+/** Slot machine that "randomly" picks today's topic. Spoiler: it's always vibe coding. */
+export function TopicSlots() {
+  const topics = ['Blockchain', 'Kubernetes', 'Ethics in IT', 'COBOL', 'Agile', 'Metaverse', 'Quantum', 'Excel']
+  const final = 'VIBE CODING'
+  const reelH = 170
+  return (
+    <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>
+      <div style={{ textAlign: 'center' }}>
+        <div style={{ fontSize: 44, color: 'var(--muted)', marginBottom: 30, letterSpacing: '0.15em' }}>🎰 RANDOM TOPIC GENERATOR 🎰</div>
+        <div style={{ display: 'flex', gap: 26, background: '#2a1b0c', border: '8px solid #f8b23a', borderRadius: 40, padding: 30 }}>
+          {[0, 1, 2].map((r) => {
+            const list = [...topics.slice(r * 2), ...topics, final]
+            return (
+              <div key={r} style={{ width: 480, height: reelH, overflow: 'hidden', background: '#f3efe6', borderRadius: 20, position: 'relative' }}>
+                <motion.div initial={{ y: 0 }} animate={{ y: -(list.length - 1) * reelH }} transition={{ duration: 1.6 + r * 0.7, ease: [0.2, 0.6, 0.3, 1], delay: 0.3 }}>
+                  {list.map((t, i) => (
+                    <div key={i} style={{ height: reelH, display: 'grid', placeItems: 'center', fontSize: t === final ? 64 : 52, fontWeight: 800, color: t === final ? '#c2410c' : '#12151c' }}>
+                      {t}
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
+            )
+          })}
+        </div>
+        <motion.div initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: [0.5, 1.2, 1] }} transition={{ delay: 3.4, duration: 0.6 }} style={{ fontSize: 110, fontWeight: 800, marginTop: 40, color: '#f8b23a' }}>
+          JACKPOT!
+        </motion.div>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 4 }} style={{ fontSize: 34, color: 'var(--muted)' }}>
+          (the machine may be slightly rigged)
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
+/** Side project analytics vs. a real product. */
+export function SideProjectVsBusiness() {
+  const flat = 'M0,150 L60,148 L120,149 L180,147 L240,150 L300,149 L360,148 L420,150 L480,149'
+  const up = 'M0,170 L60,160 L120,150 L180,120 L240,110 L300,70 L360,60 L420,25 L480,5'
+  const Panel = ({ title, color, rows, path, badge }: { title: string; color: string; rows: [string, string][]; path: string; badge: string }) => (
+    <div className="card" style={{ borderColor: color, width: 760, padding: 44 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ fontSize: 50, fontWeight: 800 }}>{title}</div>
+        <div className="mono" style={{ fontSize: 24, color, border: `2px solid ${color}`, borderRadius: 999, padding: '6px 16px' }}>
+          {badge}
+        </div>
+      </div>
+      <svg width={672} height={190} style={{ marginTop: 26 }}>
+        <motion.path d={path} fill="none" stroke={color} strokeWidth={7} strokeLinecap="round" initial={{ pathLength: 0 } as never} animate={{ pathLength: 1 } as never} transition={{ duration: 1.6, delay: 0.4 }} transform="scale(1.4,1)" />
+      </svg>
+      {rows.map(([k, v]) => (
+        <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: 34, padding: '12px 0', borderTop: '2px solid var(--line)' }}>
+          <span style={{ color: 'var(--muted)' }}>{k}</span>
+          <span style={{ fontWeight: 700 }}>{v}</span>
+        </div>
+      ))}
+    </div>
+  )
+  return (
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 80 }}>
+      <motion.div initial={{ x: -80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6 }}>
+        <Panel
+          title="my-cool-app"
+          color="var(--dim)"
+          badge="side project"
+          path={flat}
+          rows={[
+            ['Active users', '2 (me + 1 forced friend)'],
+            ['Revenue', '$0.00'],
+            ['Last commit', '8 months ago'],
+          ]}
+        />
+      </motion.div>
+      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.9, type: 'spring' }} style={{ fontSize: 120 }}>
+        →
+      </motion.div>
+      <motion.div initial={{ x: 80, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.6, delay: 0.5 }} style={{ position: 'relative' }}>
+        <Panel
+          title="real-product"
+          color="var(--teal)"
+          badge="business"
+          path={up}
+          rows={[
+            ['Active users', '12,480'],
+            ['Revenue', '$48,200 / month'],
+            ['Your salary', '💸 yes'],
+          ]}
+        />
+        <motion.div
+          initial={{ opacity: 0, y: -40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 2.2, type: 'spring' }}
+          style={{ position: 'absolute', top: -70, right: -40, background: '#5fd38a', color: '#0b2615', borderRadius: 20, padding: '18px 28px', fontSize: 32, fontWeight: 800, boxShadow: '0 20px 40px rgba(0,0,0,0.4)' }}
+        >
+          💰 Payment received: +$4,999
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
