@@ -485,7 +485,7 @@ export const DECK: SlideDef[] = [
     section: 'Experiment',
     steps: 1,
     notes: "So how do we write a better prompt? Not like this. Telling the AI that it's a senior developer with 20 years of experience doesn't make it one. Here's what an engineer's prompt looks like instead.",
-    render: () => <ImageSlide src="img/apes-1.jpg" label="Me telling Claude: you're a senior web developer" />,
+    render: () => <ImageSlide src="img/senior.gif" label="Me telling Claude: you're a senior web developer" />,
   },
   {
     id: 'prompt-b',
