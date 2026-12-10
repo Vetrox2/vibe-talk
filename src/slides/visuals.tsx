@@ -344,6 +344,13 @@ export function QuizStage() {
       </Box>
     )
   }
+  if (reveal && q.revealImage)
+    return (
+      <Box>
+        <div style={{ fontSize: 56, fontWeight: 800, marginBottom: 30 }}>{q.text} Every answer is correct.</div>
+        <img src={`${import.meta.env.BASE_URL}${q.revealImage}`} alt="" style={{ height: 640, objectFit: 'contain', alignSelf: 'center' }} />
+      </Box>
+    )
   const inThis = answers.filter((a) => a.question_id === q.id)
   const counts: Record<string, number> = {}
   for (const a of inThis) counts[a.answer] = (counts[a.answer] ?? 0) + 1

@@ -2,7 +2,7 @@
  * Quiz questions (from the Kahoot quiz, only those that still match the talk).
  * `correct` lists the ids of every right option.
  */
-export type QuizQuestion = { id: string; text: string; options: { id: string; text: string }[]; correct: string[] }
+export type QuizQuestion = { id: string; text: string; options: { id: string; text: string }[]; correct: string[]; revealImage?: string }
 
 export const QUIZ: QuizQuestion[] = [
   {
@@ -114,6 +114,7 @@ export const QUIZ: QuizQuestion[] = [
       { id: 'd', text: 'idk' },
     ],
     correct: ['a', 'b', 'c', 'd'],
+    revealImage: 'img/apes-2.gif',
   },
 ]
 

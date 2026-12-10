@@ -350,13 +350,6 @@ export const DECK: SlideDef[] = [
     ),
   },
   {
-    id: 'meme-limit',
-    section: 'Start',
-    steps: 1,
-    notes: 'And on the rare day I hit the daily limit and have to write code by hand myself, this is roughly what it looks like.',
-    render: () => <ImageSlide src="img/apes-2.gif" label="Claude watching me code manually" />,
-  },
-  {
     id: 'need-1',
     section: 'Trust',
     steps: 2,
