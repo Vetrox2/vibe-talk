@@ -30,4 +30,4 @@ npm install
 npm run dev
 npm test
 ```
-- Avatars: Notionists by Zoish (CC0 1.0), generated with DiceBear.
+- Avatars: Microsoft Fluent Emoji (MIT license), on coloured circles.

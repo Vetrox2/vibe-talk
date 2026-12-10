@@ -143,7 +143,7 @@ button { font: inherit; color: inherit; }
 .landing-sub { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; max-width: 34ch; }
 .pick { border: 0; padding: 0; margin: 6px 0 0; }
 .pick legend, .name-field > span { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 10px; display: block; }
-.avatars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.avatars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .av { aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; outline: 3px solid transparent; outline-offset: 2px; transition: outline-color 0.15s, transform 0.15s; }
 .av img { width: 100%; height: 100%; display: block; border-radius: 50%; }
 .av.sel { outline-color: var(--text); transform: scale(1.06); }
