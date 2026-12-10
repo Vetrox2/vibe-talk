@@ -343,6 +343,13 @@ export const DECK: SlideDef[] = [
     ),
   },
   {
+    id: 'meme-limit',
+    section: 'Start',
+    steps: 1,
+    notes: 'And on the rare day I hit the daily limit and have to write code by hand myself, this is roughly what it looks like.',
+    render: () => <ImageSlide src="img/apes-2.gif" label="Claude watching me code manually" />,
+  },
+  {
     id: 'need-1',
     section: 'Trust',
     steps: 2,
@@ -479,6 +486,13 @@ export const DECK: SlideDef[] = [
     panel: { kind: 'rate', app: 'A' },
     notes: "Time's up. Did anyone find a bug? Now rate version A on your phone: look, function and ease of use. 30 seconds.",
     render: () => <RateSlide app="A" />,
+  },
+  {
+    id: 'meme-senior',
+    section: 'Experiment',
+    steps: 1,
+    notes: "So how do we write a better prompt? Not like this. Telling the AI that it's a senior developer with 20 years of experience doesn't make it one. Here's what an engineer's prompt looks like instead.",
+    render: () => <ImageSlide src="img/apes-1.jpg" label="Me telling Claude: you're a senior web developer" />,
   },
   {
     id: 'prompt-b',
@@ -1231,14 +1245,11 @@ export const DECK: SlideDef[] = [
   {
     id: 'apes',
     section: 'One more thing',
-    steps: 2,
+    steps: 1,
     panel: { kind: 'end' },
     notes:
       "But as you've seen today, even with AI you still need a programmer. And anyway, a new developer in a team is like a new ape joining the troop. Apes together strong. And they won't fire the whole troop, right?",
-    render: () => {
-      const step = useStep()
-      return <ImageSlide key={step} src={['img/apes-1.jpg', 'img/apes-2.gif'][step]} label={`Ape meme ${step + 1}`} />
-    },
+    render: () => <ImageSlide src="img/apes-together.jpg" label="Apes together strong" />,
   },
   {
     id: 'nevermind',
