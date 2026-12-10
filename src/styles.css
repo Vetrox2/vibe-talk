@@ -168,3 +168,7 @@ img.pulse { width: 88px; height: 88px; border-radius: 50%; margin-bottom: 14px; 
 .hud-ans.done, .hud-ans.done b { color: var(--green); }
 
 .click-mark { display: inline-block; margin: 0 10px; padding: 2px 10px; border-radius: 8px; background: var(--amber); color: #2a1b0c; font-size: 18px; font-weight: 800; vertical-align: middle; }
+
+.next-notes { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--dim); font-size: 26px; }
+.next-label { font-size: 15px; color: var(--dim); margin-bottom: 6px; }
+.click-mark.dim { opacity: 0.4; }

@@ -76,6 +76,13 @@ export function Notes() {
               </span>
             ))
           : slide.notes}
+        {DECK[pos.idx + 1] && (
+          <div className="next-notes">
+            <div className="next-label">Next slide · {DECK[pos.idx + 1].id}</div>
+            {DECK[pos.idx + 1].notes.split(MARK)[0]}
+            {DECK[pos.idx + 1].notes.includes(MARK) && <span className="click-mark dim">▶ click</span>}
+          </div>
+        )}
       </div>
       <div className="notes-side">
         <div className="clock" onClick={() => setStart(start ? null : Date.now())} style={{ cursor: 'pointer' }} title="Click to start / reset">
