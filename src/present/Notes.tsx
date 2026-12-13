@@ -19,10 +19,38 @@ function Preview({ idx, step, width }: { idx: number; step: number; width: numbe
   )
 }
 
+const LABEL: Record<string, string> = { poll: 'Voting now', rate: 'Rating now', quiz: 'Quiz question', quizReveal: 'Quiz answers' }
+const avatarSrc = (a: string) => `${import.meta.env.BASE_URL}avatars/${/^a\d+$/.test(a) ? a : 'a1'}.png`
+
+/** Big, hard-to-miss banner while the audience is answering on their phones. */
+function VoteBanner({ kind, answered, online, heads }: { kind: string | null; answered: number; online: number; heads: string[] }) {
+  const total = Math.max(online, answered)
+  const done = total > 0 && answered >= total
+  const waiting = Math.max(0, total - answered)
+  return (
+    <div className={`vote-banner${done ? ' done' : ''}`}>
+      <div className="vb-top">
+        <span className="vb-label">{LABEL[kind ?? ''] ?? 'Answering'}</span>
+        <span className="vb-count">
+          <b>{answered}</b> / {total}
+        </span>
+        <span className="vb-state">{done ? 'Everyone answered' : `waiting for ${waiting}`}</span>
+      </div>
+      <div className="vb-bar"><div style={{ width: `${total ? (answered / total) * 100 : 0}%` }} /></div>
+      <div className="vb-heads">
+        {heads.map((h, i) => <img key={i} src={avatarSrc(h)} alt="" />)}
+        {Array.from({ length: Math.min(waiting, 40) }, (_, i) => <span key={`w${i}`} className="vb-empty" />)}
+      </div>
+    </div>
+  )
+}
+
 /** Speaker notes in a second window. Follows the presenter window and can drive it. */
 export function Notes() {
   const [pos, setPos] = useState<{ idx: number; step: number } | null>(null)
-  const [counts, setCounts] = useState<{ online: number; answered: number | null }>({ online: 0, answered: null })
+  const [counts, setCounts] = useState<{ online: number; answered: number | null; heads: string[]; voteKind: string | null }>({ online: 0, answered: null, heads: [], voteKind: null })
+  const side = useRef<HTMLDivElement | null>(null)
+  const [sideW, setSideW] = useState(560)
   const [start, setStart] = useState<number | null>(null)
   const [now, setNow] = useState(Date.now())
   const ch = useRef<BroadcastChannel | null>(null)
@@ -34,7 +62,7 @@ export function Notes() {
     c.onmessage = (e) => {
       if (!e.data?.pos) return
       setPos(e.data.pos)
-      setCounts({ online: e.data.online ?? 0, answered: e.data.answered ?? null })
+      setCounts({ online: e.data.online ?? 0, answered: e.data.answered ?? null, heads: e.data.heads ? String(e.data.heads).split(',').filter(Boolean) : [], voteKind: e.data.voteKind ?? null })
     }
     c.postMessage({ cmd: 'hello' })
     const t = window.setInterval(() => setNow(Date.now()), 1000)
@@ -49,6 +77,14 @@ export function Notes() {
       window.removeEventListener('keydown', onKey)
     }
   }, [])
+
+  useEffect(() => {
+    const el = side.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setSideW(el.clientWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [pos === null])
 
   useEffect(() => {
     current.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
@@ -68,6 +104,7 @@ export function Notes() {
   return (
     <div className="notes">
       <div className="notes-text">
+        {counts.answered !== null && <VoteBanner kind={counts.voteKind} answered={counts.answered} online={counts.online} heads={counts.heads} />}
         {marked
           ? parts.map((t, i) => (
               <span key={i} ref={i === pos.step ? current : undefined} style={{ opacity: i === pos.step ? 1 : i < pos.step ? 0.35 : 0.6, transition: 'opacity 0.3s' }}>
@@ -84,25 +121,20 @@ export function Notes() {
           </div>
         )}
       </div>
-      <div className="notes-side">
+      <div className="notes-side" ref={side}>
         <div className="clock" onClick={() => setStart(start ? null : Date.now())} style={{ cursor: 'pointer' }} title="Click to start / reset">
           {start ? `${mm}:${ss}` : 'start ⏱'}
         </div>
-        <div style={{ fontSize: 24, color: 'var(--text)' }}>
+        <div style={{ fontSize: 22, color: 'var(--text)' }}>
           👥 <b>{counts.online}</b> online
-          {counts.answered !== null && (
-            <div style={{ color: counts.online > 0 && counts.answered >= counts.online ? 'var(--green)' : 'var(--amber)' }}>
-              ✋ <b>{counts.answered}</b> / {Math.max(counts.online, counts.answered)} answered
-            </div>
-          )}
         </div>
         <div className="cur">
           {pos.idx + 1} / {DECK.length} · step {pos.step + 1} / {slide.steps}
         </div>
         <div>Now</div>
-        <Preview idx={pos.idx} step={pos.step} width={340} />
+        <Preview idx={pos.idx} step={pos.step} width={sideW} />
         <div style={{ color: nextIsNewSlide ? 'var(--amber)' : 'var(--teal)' }}>{nextIsNewSlide ? 'Next click: new slide' : 'Next click: same slide, next step'}</div>
-        <Preview idx={nextPos.idx} step={nextPos.step} width={340} />
+        <Preview idx={nextPos.idx} step={nextPos.step} width={Math.round(sideW * 0.55)} />
         <div style={{ display: 'flex', gap: 10 }}>
           <button className="btn ghost" onClick={() => ch.current?.postMessage({ cmd: 'prev' })}>← back</button>
           <button className="btn" onClick={() => ch.current?.postMessage({ cmd: 'next' })}>next →</button>

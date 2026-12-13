@@ -99,7 +99,7 @@ button { font: inherit; color: inherit; }
 .hint { font-size: 13px; color: var(--dim); }
 
 /* ---------- Notes window ---------- */
-.notes { padding: 28px 36px; display: grid; grid-template-columns: 1fr 360px; gap: 32px; height: 100%; overflow: hidden; }
+.notes { padding: 24px 32px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, 42%); gap: 32px; height: 100%; overflow: hidden; }
 .notes-text { font-size: 30px; line-height: 1.55; overflow: auto; }
 .notes-side { display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: var(--muted); overflow: auto; }
 .notes-side .clock { font-family: var(--mono); font-size: 44px; color: var(--text); }
@@ -169,3 +169,21 @@ img.pulse { width: 88px; height: 88px; border-radius: 50%; margin-bottom: 14px; 
 .next-notes { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--line); color: var(--dim); font-size: 26px; }
 .next-label { font-size: 15px; color: var(--dim); margin-bottom: 6px; }
 .click-mark.dim { opacity: 0.4; }
+
+/* Notes: voting banner */
+.vote-banner { position: sticky; top: 0; z-index: 2; margin-bottom: 22px; padding: 18px 22px; border-radius: 18px; background: #3a2c12; border: 3px solid var(--amber); animation: vb-pulse 1.6s ease-in-out infinite; }
+.vote-banner.done { background: #183a26; border-color: var(--green); animation: none; }
+.vb-top { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; }
+.vb-label { font-size: 34px; font-weight: 800; color: var(--amber); }
+.vote-banner.done .vb-label, .vote-banner.done .vb-count b { color: var(--green); }
+.vb-count { font-size: 30px; color: var(--text); }
+.vb-count b { font-size: 52px; color: var(--amber); }
+.vb-state { font-size: 22px; color: var(--muted); margin-left: auto; }
+.vb-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,0.1); margin: 12px 0 14px; overflow: hidden; }
+.vb-bar div { height: 100%; background: var(--amber); transition: width 0.4s; }
+.vote-banner.done .vb-bar div { background: var(--green); }
+.vb-heads { display: flex; flex-wrap: wrap; gap: 8px; }
+.vb-heads img, .vb-empty { width: 48px; height: 48px; border-radius: 50%; }
+.vb-empty { border: 2px dashed rgba(255,255,255,0.25); }
+@keyframes vb-pulse { 50% { box-shadow: 0 0 0 8px rgba(245, 180, 80, 0.18); } }
+@media (prefers-reduced-motion: reduce) { .vote-banner { animation: none; } }

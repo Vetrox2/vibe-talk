@@ -39,10 +39,14 @@ export function Presenter() {
   )
 
   const curPanel = panelFor(DECK[pos.idx], pos.step)
-  let answered: number | null = null
-  if (curPanel.kind === 'poll') answered = new Set(votes.rows.filter((v) => v.poll_id === curPanel.id).map((v) => v.device_id)).size
-  if (curPanel.kind === 'rate') answered = new Set(votes.rows.filter((v) => v.poll_id.startsWith(`rate-${curPanel.app}-`)).map((v) => v.device_id)).size
-  if (curPanel.kind === 'quiz' || curPanel.kind === 'quizReveal') answered = new Set(answers.rows.filter((a) => a.question_id === curPanel.qid).map((a) => a.device_id)).size
+  let answeredIds: string[] | null = null
+  if (curPanel.kind === 'poll') answeredIds = [...new Set(votes.rows.filter((v) => v.poll_id === curPanel.id).map((v) => v.device_id))]
+  if (curPanel.kind === 'rate') answeredIds = [...new Set(votes.rows.filter((v) => v.poll_id.startsWith(`rate-${curPanel.app}-`)).map((v) => v.device_id))]
+  if (curPanel.kind === 'quiz' || curPanel.kind === 'quizReveal') answeredIds = [...new Set(answers.rows.filter((a) => a.question_id === curPanel.qid).map((a) => a.device_id))]
+  const answered = answeredIds ? answeredIds.length : null
+  const avatarOf = new Map(players.rows.map((p) => [p.device_id, p.avatar ?? 'a1']))
+  const heads = (answeredIds ?? []).map((id) => avatarOf.get(id) ?? 'a1').join(',')
+  const voteKind = answeredIds ? curPanel.kind : null
 
   // Restore a saved PIN silently.
   useEffect(() => {
@@ -126,14 +130,14 @@ export function Presenter() {
     ch.onmessage = (e) => {
       if (e.data?.cmd === 'next') go(1)
       if (e.data?.cmd === 'prev') go(-1)
-      if (e.data?.cmd === 'hello') ch.postMessage({ pos, online: onlineCount, answered })
+      if (e.data?.cmd === 'hello') ch.postMessage({ pos, online: onlineCount, answered, heads, voteKind })
       if (e.data?.cmd === 'jump') jump(e.data.idx)
     }
     return () => ch.close()
-  }, [go, jump, pos, onlineCount, answered])
+  }, [go, jump, pos, onlineCount, answered, heads, voteKind])
   useEffect(() => {
-    channel.current?.postMessage({ pos, online: onlineCount, answered })
-  }, [pos, onlineCount, answered])
+    channel.current?.postMessage({ pos, online: onlineCount, answered, heads, voteKind })
+  }, [pos, onlineCount, answered, heads, voteKind])
 
   // Keyboard and clicker.
   useEffect(() => {
