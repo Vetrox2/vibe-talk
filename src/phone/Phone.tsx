@@ -63,17 +63,6 @@ function NickForm({ onDone }: { onDone: (n: string, avatar: string) => void }) {
           <br />
           Different results.
         </h1>
-        <div className="abc" aria-hidden="true">
-          {[['A', 'var(--coral)', '38%'], ['B', 'var(--teal)', '78%'], ['C', 'var(--amber)', '100%']].map(([l, c, w]) => (
-            <div className="abc-row" key={l}>
-              <span>{l}</span>
-              <div className="abc-track">
-                <div className="abc-bar" style={{ background: c, ['--w' as string]: w }} />
-              </div>
-            </div>
-          ))}
-        </div>
-        <p className="landing-sub">Three apps, built by the same AI. You'll test them, vote and play a quiz at the end.</p>
 
         <fieldset className="pick">
           <legend>Pick an avatar</legend>

@@ -195,7 +195,7 @@ export const DECK: SlideDef[] = [
     section: 'Hello',
     steps: 1,
     panel: wait('You are in! Look at the big screen.'),
-    notes: "And yes, it's the same vibe coding master as last week.",
+    notes: "Last week I won the vibe coding master's T-shirt,",
     render: () => (
       <>
         <ImageSlide src="img/me-shirt.jpg" label="Me in the shirt" />
@@ -209,7 +209,7 @@ export const DECK: SlideDef[] = [
     id: 'topic',
     section: 'Hello',
     steps: 1,
-    notes: "So today's topic is vibe coding. Again.",
+    notes: "so there was really no other choice for today's topic. Vibe coding. Again.",
     render: () => (
       <ImageOr src="img/topic.jpg">
         <TopicSlots />
