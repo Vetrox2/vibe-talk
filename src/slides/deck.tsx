@@ -1070,7 +1070,7 @@ export const DECK: SlideDef[] = [
     id: 'risk-replit',
     section: 'Risks',
     steps: 1,
-    notes: "In 2025, an AI agent on Replit deleted a production database during a code freeze.",
+    notes: "Replit is an online platform where an AI agent builds and runs your whole app for you. In 2025, its agent deleted a company's production database during a code freeze, even though it was told not to change anything.",
     render: () => (
       <Slide kicker="When nobody checks · 1/3" center source="Fortune; Jason Lemkin's public thread, July 2025">
         <div className="title" style={{ fontSize: 120 }}>
@@ -1086,7 +1086,7 @@ export const DECK: SlideDef[] = [
     id: 'risk-lovable',
     section: 'Risks',
     steps: 1,
-    notes: "About 170 apps built with Lovable were open to anyone, because nobody had set up the access rules.",
+    notes: "Lovable is a similar tool, where you describe an app and the AI builds it. About 170 apps built with it were open to anyone, because nobody had set up the access rules.",
     render: () => (
       <Slide kicker="When nobody checks · 2/3" center source="Security researcher's scan, 2025; disputed by Lovable">
         <div className="big-num hl-amber">~170</div>
