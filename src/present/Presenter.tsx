@@ -191,7 +191,7 @@ export function Presenter() {
   return (
     <LiveCtx.Provider value={live}>
       <div className={`stage-wrap${idleCursor ? ' hide-cursor' : ''}`} onClick={(e) => !askPin && e.target instanceof HTMLElement && e.target.tagName !== 'VIDEO' && go(1)}>
-        <div className="stage" style={{ transform: `scale(${scale})` }}>
+        <div className="stage" style={{ position: "absolute", left: "50%", top: "50%", transformOrigin: "center center", transform: `translate(-50%, -50%) scale(${scale})` }}>
           <AnimatePresence mode="wait" custom={dir}>
             <motion.div
               key={slide.id}
