@@ -569,7 +569,7 @@ export const DECK: SlideDef[] = [
     id: 'xray-ab',
     section: 'Experiment',
     steps: 3,
-    notes: "In the code. Each block here is one file, and its width shows how many lines it has. A is plain JavaScript in five files, and the whole interface is in one file of almost 400 lines. [▶] B is split into layers, and every file has one job. [▶] You don't see this on day one. But in A, every new feature goes into that one big file, and it keeps growing.",
+    notes: "In the code. Each block here is one file, and its width shows how many lines it has. A is plain JavaScript in five files, and the whole interface is in one file of almost 400 lines. [▶] B is split into many small files, each with one job. That's why there's almost three times more code. [▶] But it pays off later. In B, each module can grow on its own, so adding a feature is easy. In A, every new feature goes into that one big file, and over time it becomes a real problem.",
     render: () => (
       <Slide kicker="Code x-ray" title="The difference is in the code." size="sm">
         <XRay apps={['A', 'B']} />
