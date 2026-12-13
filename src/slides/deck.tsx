@@ -979,7 +979,7 @@ export const DECK: SlideDef[] = [
     id: 'test-result',
     section: 'Test the result',
     steps: 3,
-    notes: "If I don't read the code, where does my time go? Into testing the result: does the app do what I need? [▶] Edge cases that are hard to test by hand, I give to an agent. [▶] But for that, the agent has to see and click in a browser.",
+    notes: "So the code is taken care of by rules and tests. What's left for me is checking the app itself. I click through it and see if it does what I need. [▶] But some cases are hard to check by hand, like strange inputs or a broken connection. Those I leave to an agent. [▶] And for that, the agent has to open the app in a browser and use it like a person.",
     render: () => (
       <Slide kicker="Your job now" title="Test the result, not the code." size="md">
         <Items
