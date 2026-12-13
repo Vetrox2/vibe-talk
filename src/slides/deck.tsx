@@ -861,7 +861,7 @@ export const DECK: SlideDef[] = [
     id: 'what-c',
     section: 'Version C',
     steps: 4,
-    notes: "For version C, I didn't build my own pipeline. I used a ready-made agent library called oh-my-claudecode. It got the same prompt as B, but first, deep-interview asked me questions. [▶] Then autopilot built the app, [▶] and three reviewers checked it: architecture, code and security. [▶] So: same prompt, different process.",
+    notes: "For version C, I didn't build my own pipeline. I used a ready-made agent library called oh-my-claudecode. Version C got the same prompt as B, but first, deep-interview asked me questions. [▶] Then autopilot built the app, [▶] and three reviewers checked it: architecture, code and security. [▶] So: same prompt, different process.",
     render: () => (
       <Slide kicker="Version C · what I actually used" title="A ready-made agent library." size="md">
         <Flow
