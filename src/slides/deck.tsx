@@ -253,7 +253,7 @@ export const DECK: SlideDef[] = [
     id: 'recap-ladder',
     section: 'Recap',
     steps: 4,
-    notes: "The tools changed just as fast. First, autocomplete finished your line. [▶] Then chat, where you copied answers into your code. [▶] Now agents edit files and run tests on their own. [▶] At Google, three quarters of new code is now AI-generated, and engineers still approve it.",
+    notes: "Kuba also showed how the tools evolved. First there was autocomplete. It just suggested the rest of your line. [▶] Then came chat. You asked a question and pasted the answer into your code. [▶] And now we have agents. They open files, change the code and run tests by themselves. [▶] At Google, about three quarters of new code is already written by AI, but engineers still review it.",
     render: () => {
       return (
         <Slide kicker="Last week" title="From autocomplete to agents." size="md">
