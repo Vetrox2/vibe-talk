@@ -1016,7 +1016,7 @@ export const DECK: SlideDef[] = [
     id: 'playwright',
     section: 'Test the result',
     steps: 5,
-    notes: "A good example is Playwright through MCP. The agent opens the app, [▶] types in a value, [▶] clicks like a user, [▶] takes a screenshot, [▶] and reports what's broken. A salary of zero, a huge salary, the API being down: cases I'd never test by hand. And skipping tests like these can get expensive.",
+    notes: "A good example is Playwright through MCP. The agent opens the app, [▶] types in a value, [▶] clicks like a user, [▶] takes a screenshot, [▶] and reports what's broken. This works best for cases that are hard to test by hand, like the currency API going down, or cases we simply don't think of. And skipping tests like these can get expensive.",
     render: () => {
       const step = useStep()
       const log = [
