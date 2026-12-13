@@ -347,7 +347,7 @@ export const DECK: SlideDef[] = [
     section: 'Trust',
     steps: 2,
     panel: { kind: 'poll', id: 'need-1', question: NEED_Q, options: YES_NO },
-    notes: "If the AI writes the code, do you still need to know how to program? Vote now. [▶] Remember these results, because I'll ask the same question at the end. Developers aren't sure either.",
+    notes: "If the AI writes the code, do you still need to know how to program? Vote now. [▶] And it turns out developers aren't sure either.",
     render: () => (
       <Slide kicker="Take a side" title={NEED_Q} size="md">
         <R at={1}>
