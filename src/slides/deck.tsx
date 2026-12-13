@@ -548,7 +548,7 @@ export const DECK: SlideDef[] = [
     id: 'trap',
     section: 'Experiment',
     steps: 2,
-    notes: "And here's the trap. Both apps work, and \"A\" may even look nicer. Looking only at the screen, the long prompt seems like a waste of time. [▶] So where's the difference?",
+    notes: "And here's the trap. Both apps work, and \"A\" may even look nicer. If you only judge what you can see and click, the long prompt looks like a waste of time. [▶] So where's the difference?",
     render: () => (
       <Slide center>
         <R at={0}>
