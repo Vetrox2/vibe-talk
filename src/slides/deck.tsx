@@ -209,7 +209,7 @@ export const DECK: SlideDef[] = [
     id: 'topic',
     section: 'Hello',
     steps: 1,
-    notes: "so there was really no other choice for today's topic. Vibe coding. Again.",
+    notes: "so today's topic just had to be vibe coding… again.",
     render: () => (
       <ImageOr src="img/topic.jpg">
         <TopicSlots />
