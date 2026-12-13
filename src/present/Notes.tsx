@@ -8,10 +8,10 @@ const MARK = '[▶]'
 /** A slide at a given build step, scaled down. */
 function Preview({ idx, step, width }: { idx: number; step: number; width: number }) {
   const slide = DECK[idx]
-  if (!slide) return <div style={{ width, height: (width * 9) / 16, display: 'grid', placeItems: 'center', border: '1px solid var(--line)', borderRadius: 10, color: 'var(--dim)' }}>end</div>
+  if (!slide) return <div style={{ width, height: (width * 9) / 16, flex: 'none', display: 'grid', placeItems: 'center', border: '1px solid var(--line)', borderRadius: 10, color: 'var(--dim)' }}>end</div>
   const scale = width / 1920
   return (
-    <div style={{ width, height: 1080 * scale, overflow: 'hidden', borderRadius: 10, border: '1px solid var(--line)', position: 'relative' }}>
+    <div style={{ width, height: 1080 * scale, flex: 'none', overflow: 'hidden', borderRadius: 10, border: '1px solid var(--line)', position: 'relative' }}>
       <div className="stage" style={{ transform: `scale(${scale})`, transformOrigin: 'top left', position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}>
         <StepCtx.Provider value={step}>{createElement(slide.render)}</StepCtx.Provider>
       </div>
@@ -122,30 +122,35 @@ export function Notes() {
         )}
       </div>
       <div className="notes-side" ref={side}>
-        <div className="clock" onClick={() => setStart(start ? null : Date.now())} style={{ cursor: 'pointer' }} title="Click to start / reset">
-          {start ? `${mm}:${ss}` : 'start ⏱'}
+        <div className="notes-top">
+          <div className="clock" onClick={() => setStart(start ? null : Date.now())} style={{ cursor: 'pointer' }} title="Click to start / reset">
+            {start ? `${mm}:${ss}` : 'start ⏱'}
+          </div>
+          <div className="cur">
+            {pos.idx + 1} / {DECK.length} · step {pos.step + 1} / {slide.steps}
+          </div>
+          <div style={{ fontSize: 20, color: 'var(--text)' }}>
+            👥 <b>{counts.online}</b> online
+          </div>
         </div>
-        <div style={{ fontSize: 22, color: 'var(--text)' }}>
-          👥 <b>{counts.online}</b> online
+        <Preview idx={pos.idx} step={pos.step} width={sideW - 4} />
+        <div className="notes-next">
+          <Preview idx={nextPos.idx} step={nextPos.step} width={Math.round(sideW * 0.5)} />
+          <div className="notes-ctrl">
+            <div style={{ color: nextIsNewSlide ? 'var(--amber)' : 'var(--teal)' }}>{nextIsNewSlide ? 'Next click: new slide' : 'Next click: same slide'}</div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button className="btn ghost" onClick={() => ch.current?.postMessage({ cmd: 'prev' })}>←</button>
+              <button className="btn" onClick={() => ch.current?.postMessage({ cmd: 'next' })}>next →</button>
+            </div>
+              <select className="input" value={pos.idx} onChange={(e) => ch.current?.postMessage({ cmd: 'jump', idx: Number(e.target.value) })}>
+            {DECK.map((s, i) => (
+              <option key={s.id} value={i}>
+                {i + 1}. {s.id}
+              </option>
+            ))}
+          </select>
+          </div>
         </div>
-        <div className="cur">
-          {pos.idx + 1} / {DECK.length} · step {pos.step + 1} / {slide.steps}
-        </div>
-        <div>Now</div>
-        <Preview idx={pos.idx} step={pos.step} width={sideW} />
-        <div style={{ color: nextIsNewSlide ? 'var(--amber)' : 'var(--teal)' }}>{nextIsNewSlide ? 'Next click: new slide' : 'Next click: same slide, next step'}</div>
-        <Preview idx={nextPos.idx} step={nextPos.step} width={Math.round(sideW * 0.55)} />
-        <div style={{ display: 'flex', gap: 10 }}>
-          <button className="btn ghost" onClick={() => ch.current?.postMessage({ cmd: 'prev' })}>← back</button>
-          <button className="btn" onClick={() => ch.current?.postMessage({ cmd: 'next' })}>next →</button>
-        </div>
-        <select className="input" value={pos.idx} onChange={(e) => ch.current?.postMessage({ cmd: 'jump', idx: Number(e.target.value) })}>
-          {DECK.map((s, i) => (
-            <option key={s.id} value={i}>
-              {i + 1}. {s.id}
-            </option>
-          ))}
-        </select>
       </div>
     </div>
   )
