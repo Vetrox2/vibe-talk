@@ -239,7 +239,7 @@ export function McpPlug() {
 }
 
 /* ---------------- Live widgets (presenter only) ---------------- */
-const avatarSrc = (id?: string | null) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.svg`
+const avatarSrc = (id?: string | null) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.png`
 
 export function JoinCounter() {
   const { players, connected } = useLive()

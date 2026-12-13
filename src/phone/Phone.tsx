@@ -45,7 +45,7 @@ const ADJ = ['Turbo', 'Senior', 'Async', 'Caffeinated', 'Rogue', 'Lazy', 'Quantu
 const NOUN = ['Gorilla', 'Orangutan', 'Chimp', 'Baboon', 'Lemur', 'Gibbon', 'Coder', 'Intern']
 const AVATARS = Array.from({ length: 16 }, (_, i) => `a${i + 1}`)
 const randomNick = () => `${ADJ[Math.floor(Math.random() * ADJ.length)]} ${NOUN[Math.floor(Math.random() * NOUN.length)]}`
-export const avatarUrl = (id: string | null | undefined) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.svg`
+export const avatarUrl = (id: string | null | undefined) => `${import.meta.env.BASE_URL}avatars/${id && /^a\d+$/.test(id) ? id : 'a1'}.png`
 
 function NickForm({ onDone }: { onDone: (n: string, avatar: string) => void }) {
   const [v, setV] = useState('')
