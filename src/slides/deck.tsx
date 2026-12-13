@@ -466,7 +466,7 @@ export const DECK: SlideDef[] = [
     section: 'Experiment',
     steps: 1,
     panel: { kind: 'app', app: 'A' },
-    notes: "Here's Claude Code building version A, sped up. The app is on your phones now, so try to break it.",
+    notes: "On the screen, you can see Claude Opus 5.5 writing the code for version A. I paste in the three tasks one by one, and it builds them. Meanwhile, the finished app is on your phones, so go ahead and test it. See how it works and try to break it.",
     render: () => <VideoSlide app="A" label="Three vibe prompts, sped up" />,
   },
   {
