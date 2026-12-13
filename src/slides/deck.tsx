@@ -910,7 +910,7 @@ export const DECK: SlideDef[] = [
     id: 'arch-test',
     section: 'Version C',
     steps: 5,
-    notes: "My favourite part of C is this file. The agents turned the architecture rules into a test. [▶] The interface never calls the network. [▶] The logic doesn't use React. [▶] Only one module talks to the API. [▶] And no tax rates are hardcoded. If an agent breaks a rule later, the test fails, and nobody has to read the code to catch it.",
+    notes: "And here's something interesting. In C, the agents added something that A and B don't have at all: a test that checks the architecture itself. [▶] The interface never calls the network. [▶] The logic doesn't use React. [▶] Only one module talks to the API. [▶] And no tax rates are hardcoded. If an agent breaks a rule later, the test fails, and nobody has to read the code to catch it.",
     render: () => (
       <Slide kicker="Version C" title={<>Rules as a <span className="hl-teal">test.</span></>} size="md">
         <div className="grid2" style={{ gridTemplateColumns: '1.6fr 1fr', alignItems: 'center' }}>
