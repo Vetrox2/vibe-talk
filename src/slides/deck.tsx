@@ -276,7 +276,7 @@ export const DECK: SlideDef[] = [
     id: 'business',
     section: 'Recap',
     steps: 1,
-    notes: "But most vibe-coded projects end like this: two users, you and a friend you forced to try it. Today I want to show how to build something a business would actually use.",
+    notes: "But most vibe-coded projects end like this: two users, you and a friend you forced to try it. In a company, it's different. The code has to keep working for years, and other people have to maintain it. So today: how vibe coding is done in real work, so it lasts.",
     render: () => (
       <ImageOr src="img/business.jpg">
         <SideProjectVsBusiness />
