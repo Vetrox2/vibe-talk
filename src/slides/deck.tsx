@@ -723,7 +723,7 @@ export const DECK: SlideDef[] = [
     id: 'plan-mode',
     section: 'Tools',
     steps: 2,
-    notes: "Then there's plan mode. The agent writes a plan first, [▶] you approve it, and only then does it start coding.",
+    notes: "Then there's plan mode. The agent writes a plan first, [▶] you approve it, and only then does it start coding. These two are the basics. They take almost no extra work, and most people using AI already know them.",
     render: () => (
       <Slide kicker="Tool 2 · how we used to plan" title="Plan mode." size="md">
         <div style={{ display: 'flex', alignItems: 'center', gap: 50 }}>
