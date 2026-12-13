@@ -1214,7 +1214,7 @@ export const DECK: SlideDef[] = [
     section: 'One more thing',
     steps: 1,
     panel: { kind: 'end' },
-    notes: "But as you've seen today, AI still needs programmers. And a new developer is like a new ape joining the troop. They can't fire the whole troop, right?",
+    notes: "But as you've seen today, AI still needs programmers. And they can't fire all of us, right?",
     render: () => <ImageSlide src="img/apes-together.jpg" label="Apes together strong" />,
   },
   {
